@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sijam CBAHI Checklists</title>
+<meta name="claude:search" content="Dental clinic compliance checklists in English and Arabic. Staff tick room readiness, record humidity and temperature, water line disinfection, sterilizer tests, emergency cart, waste and safety checks, then print monthly sheets and see completion and open issues. A white and peach work tool, also known as an accreditation log book or daily inspection checklist app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f2023;--muted:#5f6166;--line:#dcdfe4;--paper:#fff;--bg:#f2f3f5;--field:#f6f7f9;--peach:#f7b8a6;--soft:#fdf0eb;--pink:#a84c2d;--dark:#2f3136;--ok:#1d7a4f;--oks:#e2f3ea;--warn:#8a4b06;--warns:#fff1da;--bad:#c02626;--bads:#fdeaea;--side:256px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Source Sans 3',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea{font-family:Tajawal,'Source Sans 3',sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.15}h2{font-size:19px;line-height:1.25}h3{font-size:16px}
+a{color:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.mu{color:var(--muted)}.sm{font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+nav{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side);background:#fff;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;z-index:40;overflow-y:auto;padding:16px 12px}
+nav img{width:150px;margin:0 6px 10px}
+nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{background:var(--field)}nav a[aria-current]{background:var(--soft);color:var(--pink)}
+nav .n{margin-inline-start:auto;background:var(--bad);color:#fff;border-radius:20px;padding:0 8px;font-size:13px}
+nav footer{margin-top:auto;padding:14px 12px 0;font-size:13px;color:var(--muted)}
+#main{margin-inline-start:var(--side)}
+#top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#menu{display:none}
+#view{padding:22px 20px 80px;max-width:1240px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid #c5c9d0;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--field)}.btn.p{background:var(--dark);border-color:var(--dark);color:#fff}.btn.p:hover{background:#000}.btn[disabled]{opacity:.5;cursor:default}
+input,select,textarea{min-height:44px;border:1px solid #b9bdc5;border-radius:8px;background:#fff;padding:8px 12px;font-size:16px;width:100%}
+#top input,#top select{width:auto}#who{max-width:190px}
+label{font-weight:600;display:block}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+#note:not(:empty){padding:12px 20px;background:var(--warns);color:var(--warn);font-weight:600}
+.gh{margin:26px 0 10px}
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.fc:hover{border-color:var(--pink)}
+.fc .bar{margin-top:auto}
+.bar{height:8px;border-radius:8px;background:#e7e9ed;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.tag{display:inline-block;border-radius:20px;padding:1px 10px;font-size:13px;font-weight:600;background:#eceef1;color:#494b50;white-space:nowrap}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.bad{background:var(--bads);color:var(--bad)}.tag.warn{background:var(--warns);color:var(--warn)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:14px}
+.u{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:start;cursor:pointer;min-height:76px;display:flex;flex-direction:column;gap:6px}
+.u:hover{border-color:var(--pink)}.u b{font-size:17px}
+.u.ok{background:var(--oks);border-color:#a9d8c0}.u.bad{background:var(--bads);border-color:#eeb1b1}.u.part{background:var(--warns);border-color:#ecca92}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:44px;border:1px solid #c5c9d0;background:#fff;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}.it .why{grid-column:1/-1}
+.it.un .q{font-weight:600}
+.mk{display:flex;gap:6px}
+.mk button{width:52px;height:46px;border-radius:8px;border:1px solid #c5c9d0;background:#fff;font-size:21px;font-weight:700;cursor:pointer;color:#6b6d72}
+.mk button[data-v=na]{font-size:14px}
+.mk button[aria-pressed=true]{color:#fff}.mk [data-v=y][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.mk [data-v=n][aria-pressed=true],.mk [data-v=nc][aria-pressed=true],.mk [data-v=nf][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}.mk [data-v=na][aria-pressed=true]{background:#5f6166;border-color:#5f6166}
+.num{display:flex;align-items:center;gap:8px}.num input{width:110px;font-size:20px;font-weight:600}
+.savebar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:16px -18px -18px;padding:12px 18px;border-radius:0 0 12px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.warnbox{background:var(--bads);border-radius:8px;padding:12px;margin-top:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.tb th,.tb td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:15px}.tb th{font-size:14px;color:var(--muted)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.sheet{background:#fff;color:#000;width:1120px;padding:22px;font-size:12px;line-height:1.25}
+.sheet header{display:flex;align-items:center;gap:18px;margin-bottom:10px}.sheet header img{width:110px}.sheet h2{font-size:20px}
+.sheet table{table-layout:auto}.sheet th,.sheet td{border:1px solid #333;padding:3px 4px;text-align:center;font-size:11px}.sheet th{background:#e4e4e4}.sheet .l{text-align:start}
+.sheet .x{color:#b00000;font-weight:700}.sheet .off{background:#efefef;color:#555}.sheet .v{position:relative;height:104px;width:16px;margin:auto}.sheet .v span{position:absolute;inset-inline-start:auto;left:8px;top:52px;width:100px;margin:-7px 0 0 -50px;line-height:14px;text-align:center;white-space:nowrap;transform:rotate(-90deg)}
+.sheet .sg{display:flex;gap:30px;justify-content:space-between;margin-top:14px;align-items:end}.sheet .sg img{height:46px;display:block}
+.pad{border:1px dashed #8b8e95;border-radius:8px;background:#fff;touch-action:none;width:100%;max-width:420px;height:130px;display:block}
+#toast{position:fixed;inset-inline:16px;bottom:20px;margin:auto;max-width:460px;background:var(--dark);color:#fff;border-radius:10px;padding:13px 18px;z-index:90;font-weight:600;text-align:center}
+#toast.bad{background:var(--bad)}
+ul.ed{list-style:none;margin:8px 0;padding:0}ul.ed li{display:flex;gap:8px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+details summary::before{content:'+';font-size:20px;color:var(--pink);width:16px}details[open]>summary::before{content:'–'}
+#scrim{display:none}
+@media(max-width:900px){
+ nav{transform:translateX(-100%);visibility:hidden}[dir=rtl] nav{transform:translateX(100%)}
+ body.nav nav{transform:none!important;visibility:visible}body.nav #scrim{display:block;position:fixed;inset:0;background:#0007;z-index:35}
+ #main{margin:0}#menu{display:inline-flex;padding:8px 13px}#view{padding:16px 16px 70px}#top{padding:8px 16px}
+}
+@media(max-width:600px){
+ #toast{bottom:auto;top:72px}
+ .units{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}.mk button{width:46px}.card{padding:14px}.savebar{margin:14px -14px -14px;padding:10px 14px}.savebar .btn{flex:1}
+ .st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:2px 0}
+ .st td[data-l]::before{content:attr(data-l) ': ';color:var(--muted)}#who{max-width:150px}
+}
+@media print{nav,#top,#note,.noprint,#toast{display:none!important}#main{margin:0}#view{padding:0;max-width:none}body{background:#fff}.scroll{overflow:visible}.card{border:0;padding:0}.sheet{width:100%;padding:0}.sheet th,.sheet .off{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4 landscape;margin:8mm}}
+@media(prefers-reduced-motion:no-preference){nav{transition:transform .2s}}
+</style></head>
+<body>
+<nav aria-label="Main"><img src="data:image/png;base64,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" alt="Sijam"><div id="links"></div><footer id="foot"></footer></nav><div id="scrim"></div>
+<div id="main"><div id="top"><button class="btn" id="menu" aria-label="Menu">☰</button><input type="date" id="day"><select id="who"></select>
+<form id="other" class="row" hidden><input id="oname" placeholder="Name / الاسم" aria-label="Name" maxlength="80"><button class="btn">OK</button></form>
+<span class="grow"></span><button class="btn" id="lang"></button><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+<div id="note" role="status"></div><main id="view"></main></div><div id="toast" role="status" hidden></div>
+<script>
+{
+/* =====================================================================
+   FORM DEFINITIONS. Text is [English, Arabic].
+   c = check (available / missing / not applicable), n = number, t = text, s = choice
+   Item ids are stored in saved records: never rename an id, only its text.
+   ===================================================================== */
+const c = (id, en, ar) => ({ id, k: 'c', l: [en, ar] });
+const n = (id, en, ar, u, min, max, o) => ({ id, k: 'n', l: [en, ar], u, min, max, ...o });
+const t = (id, en, ar, o) => ({ id, k: 't', l: [en, ar], ...o });
+const s = (id, en, ar, opts, bad) => ({ id, k: 's', l: [en, ar], opts, bad: bad || [] });
+const PF = [['pass', 'Pass', 'ناجح'], ['fail', 'Fail', 'غير ناجح']];
+
+const SRC = {
+  G: ['MOH GDIPC, Dental Infection Prevention Control standards', 'https://jed-s3.bluvalt.com/psj1-ifn-s3-ifn01/files/Aug2024/Optimizing%20Dental%20Infection%20Control%20Standards%20(OptiDent)/Guidelines/DENTAL%20INFECTION%20PREVENTION%20CONTROL.pdf'],
+  A: ['MOH GDIPC, Dental Infection Control Audit guideline, version 2, March 2024', 'https://jed-s3.bluvalt.com/psj1-ifn-s3-ifn01/files/Sep2024/Link/Dental%20Infection%20Control%20Audit%20Guideline%202024.pdf'],
+  M: ['MOH Manual of Infection Prevention and Control in Dental Settings, 2nd edition, 2018', 'https://www.moh.gov.sa/Ministry/MediaCenter/Publications/Documents/2018-11-22-005.pdf'],
+  C: ['CBAHI standards list (National Standards for Dental Centers)', 'https://portal.cbahi.gov.sa/english/cbahi-standards'],
+};
+
+const FORMS = [
+/* ---------- Clinics ---------- */
+{ id: 'room', g: 'clinic', units: 'clinics', freq: 'day', own: 1,
+  l: ['Room readiness', 'جاهزية العيادة'],
+  d: ['Everything that must be in the clinic, checked once a day.', 'كل ما يجب توفره في العيادة، يُفحص مرة يومياً.'],
+  basis: ['Sijam “Daily Clinic Checklist”. Supports the medical and dental equipment and staff and patient safety topics.', 'نموذج سجام «قائمة فحص العيادة اليومية». يدعم متطلبات الأجهزة الطبية وسلامة المرضى والموظفين.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [
+    c('computer','Complete computer desktop','جهاز كمبيوتر مكتبي كامل'), c('phone','Telephone','هاتف'), c('tv','Television','تلفاز'),
+    c('chair','Dental chair','كرسي الأسنان'), c('panel','Control panel and instrument tray','لوحة التحكم وصينية الأدوات'),
+    c('syringe','3-way syringe dental hose','خرطوم المحقنة ثلاثية الاتجاه'), c('lowspeed','Low-speed handpiece with dental hose','قبضة منخفضة السرعة مع الخرطوم'),
+    c('highspeed','High-speed handpiece with dental hose','قبضة عالية السرعة مع الخرطوم'), c('scaler','Scaler with dental hose','جهاز إزالة الجير مع الخرطوم'),
+    c('headrest','Headrest','مسند الرأس'), c('back','Chair back','ظهر الكرسي'), c('cushion','Cushion','الوسادة'), c('light','Light arm and light','ذراع الإضاءة والمصباح'),
+    c('cuspidor','Dental cuspidor','حوض البصق'), c('foot','Dental chair foot control','دواسة التحكم بالكرسي'), c('apanel','Assistant’s control panel','لوحة تحكم المساعد'),
+    c('suclow','Oral suction: low volume','شفط فموي: منخفض الحجم'), c('suchigh','Oral suction: high volume','شفط فموي: عالي الحجم'), c('sucair','Oral suction: air and water','شفط فموي: هواء وماء'),
+    c('xray','Portable X-ray','جهاز أشعة محمول'), c('sensor','Sensor','حساس الأشعة'), c('gown','X-ray protection gown','مريول الحماية من الأشعة'),
+    c('dchair','Dentist’s chair','كرسي الطبيب'), c('achair','Dental assistant’s chair','كرسي المساعد'), c('rchair','Patient’s relative chair','كرسي المرافق'),
+    c('yellow','Yellow trash can (medical waste)','سلة صفراء (نفايات طبية)'), c('black','Black trash can (general waste)','سلة سوداء (نفايات عامة)'), c('sharps','Sharps container','حاوية الأدوات الحادة'),
+    c('sanitizer','Hand sanitizer','معقم اليدين'), c('soap','Soap container','عبوة الصابون'), c('tissue','Tissue container','عبوة المناديل'), c('spray','Disinfectant spray','بخاخ مطهر'), c('gel','Transport gel','جل النقل'),
+  ] },
+{ id: 'climate', g: 'clinic', units: 'climate', freq: 'day', own: 1,
+  l: ['Humidity and temperature', 'الرطوبة ودرجة الحرارة'],
+  d: ['Room readings at 9:00 in the morning and 9:00 at night.', 'قراءات الغرفة الساعة 9:00 صباحاً و9:00 مساءً.'],
+  basis: ['Sijam “Daily Room Humidity and Temperature Monitoring Sheet”: 18–24 °C and 30–60% in clinics. The MOH dental standard 15:01 asks for daily readings in storage rooms at 22–24 °C and humidity up to 70%, with corrective action recorded.', 'نموذج سجام لمراقبة الرطوبة والحرارة: 18–24 °م و30–60% في العيادات. ويطلب معيار وزارة الصحة 15:01 قراءات يومية لغرف التخزين عند 22–24 °م ورطوبة لا تتجاوز 70% مع توثيق الإجراء التصحيحي.'], src: ['G'],
+  slots: [{ id: 'am', l: ['9:00 AM', '9:00 ص'] }, { id: 'pm', l: ['9:00 PM', '9:00 م'] }],
+  f: [n('hum','Humidity','الرطوبة','%',30,60), n('temp','Room temperature','حرارة الغرفة','°C',18,24)] },
+{ id: 'water', g: 'clinic', units: 'clinics', freq: 'day', own: 1,
+  l: ['Water line disinfection', 'تطهير خطوط المياه'],
+  d: ['Beginning of the day, end of the day and end of the week.', 'بداية اليوم ونهايته ونهاية الأسبوع.'],
+  basis: ['Sijam “Water Line Disinfection Checklist”. MOH dental standards 11:01 and 11:05 and policy DN-14: flush 2 minutes in the morning and 20–30 seconds after each patient, purge with air at the end of the day, and disinfect as the unit manufacturer directs.', 'نموذج سجام لتطهير خطوط المياه. معايير وزارة الصحة 11:01 و11:05 وسياسة DN-14: شطف دقيقتين صباحاً و20–30 ثانية بعد كل مريض، وتفريغ الخطوط بالهواء نهاية اليوم، والتطهير حسب تعليمات الشركة المصنعة.'], src: ['G','M'],
+  slots: [
+    { id: 'start', l: ['Beginning of the day', 'بداية اليوم'], f: [c('flush2','All lines flushed for 2 minutes','شطف جميع الخطوط لمدة دقيقتين')] },
+    { id: 'end', l: ['End of the day', 'نهاية اليوم'], f: [c('between','Flushed 20–30 seconds after each patient','شطف 20–30 ثانية بعد كل مريض'), c('purge','Lines emptied and purged with air','تفريغ الخطوط وتجفيفها بالهواء')] },
+    { id: 'week', freq: 'week', l: ['End of the week', 'نهاية الأسبوع'], f: [c('shock','Water line disinfectant applied as the manufacturer directs','استخدام مطهر خطوط المياه حسب تعليمات الشركة'), t('product','Product used','المنتج المستخدم')] } ] },
+{ id: 'suction', g: 'clinic', units: 'clinics', freq: 'day',
+  l: ['Suction line cleaning', 'تنظيف خطوط الشفط'],
+  d: ['Flush at the start of the day, clean at the end.', 'شطف بداية اليوم وتنظيف نهايته.'],
+  basis: ['MOH dental standards 10:04 and audit item 11:10: suction lines are cleaned and disinfected daily and flushed with high-level disinfectant for two minutes at the start of the day.', 'معيار وزارة الصحة 10:04 وبند التدقيق 11:10: تنظيف وتطهير خطوط الشفط يومياً وشطفها بمطهر عالي المستوى لمدة دقيقتين بداية اليوم.'], src: ['G','A'],
+  slots: [
+    { id: 'start', l: ['Beginning of the day', 'بداية اليوم'], f: [c('hld','Suction lines flushed with high-level disinfectant for 2 minutes','شطف خطوط الشفط بمطهر عالي المستوى لمدة دقيقتين')] },
+    { id: 'end', l: ['End of the day', 'نهاية اليوم'], f: [c('clean','Lines cleaned with evacuation system cleaner','تنظيف الخطوط بمنظف نظام الشفط'), c('filter','Suction filter and trap cleaned','تنظيف فلتر ومصيدة الشفط')] } ] },
+{ id: 'surface', g: 'clinic', units: 'clinics', freq: 'day',
+  l: ['Surface disinfection', 'تطهير الأسطح'],
+  d: ['Clinical contact surfaces, start and end of the shift.', 'الأسطح السريرية، بداية الوردية ونهايتها.'],
+  basis: ['MOH dental standards 10:01 to 10:03 and audit items 11:01 and 11:02: clean and disinfect at the start and end of each shift, and between patients unless a barrier is replaced for each patient.', 'معايير وزارة الصحة 10:01 إلى 10:03 وبنود التدقيق 11:01 و11:02: التنظيف والتطهير بداية ونهاية كل وردية وبين المرضى ما لم يُستبدل الغطاء الواقي لكل مريض.'], src: ['G','A'],
+  slots: [
+    { id: 'start', l: ['Start of shift', 'بداية الوردية'], f: [c('chair','Chair, headrest and armrests','الكرسي ومسند الرأس والذراعان'), c('unit','Light handles, switches and tray','مقابض الإضاءة والمفاتيح والصينية'), c('counter','Counters, drawers, keyboard and phone','الأسطح والأدراج ولوحة المفاتيح والهاتف'), c('barrier','Surface barriers in place','الأغطية الواقية في مكانها')] },
+    { id: 'end', l: ['End of shift', 'نهاية الوردية'], f: [c('chair','Chair, headrest and armrests','الكرسي ومسند الرأس والذراعان'), c('unit','Light handles, switches and tray','مقابض الإضاءة والمفاتيح والصينية'), c('counter','Counters, drawers, keyboard and phone','الأسطح والأدراج ولوحة المفاتيح والهاتف'), c('patients','Barriers changed or surfaces disinfected after every patient','تغيير الأغطية أو تطهير الأسطح بعد كل مريض')] } ] },
+{ id: 'lab500', g: 'clinic', units: 'clinics', freq: 'half',
+  l: ['Water quality test', 'فحص جودة المياه'],
+  d: ['Laboratory result for each dental unit, twice a year.', 'نتيجة المختبر لكل وحدة أسنان، مرتين سنوياً.'],
+  basis: ['MOH dental standards 11:02 and 11:03: sample all outlets at least every six months, result must be a number under 500 CFU/mL, and keep the records for two years.', 'معايير وزارة الصحة 11:02 و11:03: أخذ عينات من جميع المخارج كل ستة أشهر على الأقل، والنتيجة رقم أقل من 500 CFU/mL، وحفظ السجلات سنتين.'], src: ['G'],
+  slots: [{ id: 'd', l: ['Result', 'النتيجة'] }],
+  f: [n('cfu','Bacterial count','العدد البكتيري','CFU/mL',0,499), t('outlet','Outlets sampled','المخارج التي أُخذت منها العينات'), t('lab','Laboratory and report number','المختبر ورقم التقرير')] },
+
+/* ---------- Sterilization ---------- */
+{ id: 'steril', g: 'cssd', units: 'autoclaves', freq: 'day',
+  l: ['Sterilizer daily test', 'الفحص اليومي للمعقمات'],
+  d: ['Leak test, Bowie-Dick and condition before the first load.', 'اختبار التسريب وبوي ديك وحالة الجهاز قبل أول حمولة.'],
+  basis: ['MOH dental standards 16:21 and 16:23: Bowie-Dick daily and after maintenance, leak test and physical parameters on file. Keep for one year.', 'معايير وزارة الصحة 16:21 و16:23: اختبار بوي ديك يومياً وبعد الصيانة، وحفظ نتائج التسريب والمؤشرات الفيزيائية لمدة سنة.'], src: ['G'],
+  slots: [{ id: 'd', l: ['Before first load', 'قبل أول حمولة'] }],
+  f: [s('leak','Leak test','اختبار التسريب',PF,['fail']), s('bowie','Bowie-Dick test','اختبار بوي ديك',PF,['fail']), c('chamber','Chamber, door seal and drain clean','الحجرة وإطار الباب والمصرف نظيفة'), c('water','Reservoir filled with the correct water','الخزان معبأ بالماء المناسب'), c('print','Printer or data record working','الطابعة أو تسجيل البيانات تعمل')] },
+{ id: 'load', g: 'cssd', units: 'autoclaves', freq: 'event',
+  l: ['Sterilizer load log', 'سجل حمولات المعقم'],
+  d: ['One entry for every load.', 'تسجيل لكل حمولة.'],
+  basis: ['MOH dental standards 16:09, 16:10, 16:20 and 16:23, and 2018 manual 6.2.4: each load recorded with its parameters, indicators and technician, reviewed before unloading. Keep for one year.', 'معايير وزارة الصحة 16:09 و16:10 و16:20 و16:23 ودليل 2018 بند 6.2.4: تسجيل كل حمولة بمؤشراتها والفني المسؤول ومراجعتها قبل التفريغ. تُحفظ سنة.'], src: ['G','M'],
+  slots: [{ id: 'd', l: ['Load', 'الحمولة'] }],
+  f: [t('cycle','Load or cycle number','رقم الحمولة أو الدورة',{req:1}), t('items','Contents and department','المحتويات والقسم'), n('temp','Temperature reached','الحرارة المحققة','°C'), n('press','Pressure','الضغط','bar'), n('mins','Sterilization time','مدة التعقيم','min'),
+    s('phys','Printout reviewed','مراجعة المؤشرات الفيزيائية',PF,['fail']), s('ci','Chemical indicator, class 5 or 6','المؤشر الكيميائي، الفئة 5 أو 6',PF,['fail']), c('label','Packs labelled: date, sterilizer, load, item, initials','ملصقات العبوات: التاريخ والمعقم والحمولة والصنف والأحرف الأولى'), s('implant','Implant load','حمولة زراعة',[['no','No','لا'],['yes','Yes, biological indicator included','نعم، مع مؤشر بيولوجي']])] },
+{ id: 'spore', g: 'cssd', units: 'autoclaves', freq: 'week',
+  l: ['Biological indicator test', 'اختبار المؤشر البيولوجي'],
+  d: ['Spore test for each sterilizer, at least weekly.', 'اختبار الأبواغ لكل معقم، أسبوعياً على الأقل.'],
+  basis: ['MOH dental standard 16:22 and 2018 manual 6.4.2: at least weekly, preferably daily, with every implant load and after maintenance. On failure, stop the sterilizer, recall the load and retest. Keep for one year.', 'معيار وزارة الصحة 16:22 ودليل 2018 بند 6.4.2: أسبوعياً على الأقل ويفضل يومياً، ومع كل حمولة زراعة وبعد الصيانة. عند الفشل يوقف المعقم وتُسترجع الحمولة ويعاد الاختبار. تُحفظ سنة.'], src: ['G','M'],
+  slots: [{ id: 'd', l: ['Result', 'النتيجة'] }],
+  f: [t('lot','Indicator lot number and expiry','رقم تشغيلة المؤشر وانتهاؤه'), t('cycle','Load or cycle number','رقم الحمولة أو الدورة'), s('test','Processed indicator','المؤشر المعالج',[['neg','No growth (pass)','لا نمو (ناجح)'],['pos','Growth (fail)','نمو (غير ناجح)']],['pos']), s('ctrl','Control indicator','مؤشر المقارنة',[['pos','Growth (valid)','نمو (صالح)'],['neg','No growth (invalid test)','لا نمو (اختبار غير صالح)']],['neg'])] },
+{ id: 'cssdenv', g: 'cssd', units: 'cssd', freq: 'day',
+  l: ['Sterilization room conditions', 'ظروف غرفة التعقيم'],
+  d: ['Temperature, humidity and pressure, daily.', 'الحرارة والرطوبة والضغط يومياً.'],
+  basis: ['MOH dental standard 16:24: temperature, humidity and pressure recorded daily. Keep for one year. The standard text we could read gives no range, so set your limits in Setup.', 'معيار وزارة الصحة 16:24: تسجيل الحرارة والرطوبة والضغط يومياً وحفظها سنة. لا يذكر النص المتاح حدوداً، لذا حدّدها من الإعدادات.'], src: ['G'],
+  slots: [{ id: 'd', l: ['Daily reading', 'القراءة اليومية'] }],
+  f: [n('temp','Temperature','الحرارة','°C'), n('hum','Humidity','الرطوبة','%'), n('press','Room pressure','ضغط الغرفة','Pa',undefined,undefined,{neg:1}), c('flow','Work flows one way, from dirty to clean','سير العمل باتجاه واحد من المتسخ إلى النظيف')] },
+{ id: 'ultra', g: 'cssd', units: 'washers', freq: 'week',
+  l: ['Ultrasonic and washer test', 'اختبار الجهاز فوق الصوتي والغسالة'],
+  d: ['Cleaning efficiency test for each machine.', 'اختبار كفاءة التنظيف لكل جهاز.'],
+  basis: ['MOH dental standard 16:19: ultrasonic tests and washer protein tests on file for one year. Weekly is our setting; follow the manufacturer if it differs.', 'معيار وزارة الصحة 16:19: حفظ اختبارات الجهاز فوق الصوتي والبروتين للغسالة لمدة سنة. التكرار الأسبوعي اختيارنا، واتبع تعليمات الشركة إن اختلفت.'], src: ['G'],
+  slots: [{ id: 'd', l: ['Test', 'الاختبار'] }],
+  f: [s('foil','Efficiency test (foil or indicator)','اختبار الكفاءة (ورق معدني أو مؤشر)',PF,['fail']), s('protein','Protein residue test','اختبار بقايا البروتين',[...PF,['na','Not applicable','لا ينطبق']],['fail']), c('solution','Solution changed and tank cleaned','تغيير المحلول وتنظيف الحوض')] },
+{ id: 'store', g: 'cssd', units: 'stores', freq: 'week',
+  l: ['Sterile storage check', 'فحص مخزن المواد المعقمة'],
+  d: ['Shelves, packs and expiry dates.', 'الأرفف والعبوات وتواريخ الانتهاء.'],
+  basis: ['MOH dental standard 15:02 and 2018 manual policy DN-12: shelves 40 cm from the ceiling, 20 cm from the floor and 5 cm from the wall; packs intact and dry. Weekly is our setting.', 'معيار وزارة الصحة 15:02 وسياسة DN-12: الأرفف على بعد 40 سم من السقف و20 سم من الأرض و5 سم من الجدار، والعبوات سليمة وجافة. التكرار الأسبوعي اختيارنا.'], src: ['G','M'],
+  slots: [{ id: 'd', l: ['Weekly check', 'الفحص الأسبوعي'] }],
+  f: [c('gap','Shelves 40 cm from ceiling, 20 cm from floor, 5 cm from wall','الأرفف 40 سم من السقف و20 سم من الأرض و5 سم من الجدار'), c('intact','Packs sealed, dry and undamaged','العبوات مغلقة وجافة وسليمة'), c('date','No expired packs, oldest used first','لا عبوات منتهية والأقدم يُستخدم أولاً'), c('sep','Clean and sterile items kept apart from dirty items','فصل المواد النظيفة والمعقمة عن المتسخة'), c('clean','Room clean and closed','الغرفة نظيفة ومغلقة')] },
+
+/* ---------- Medication and emergency ---------- */
+{ id: 'cart', g: 'emerg', units: 'carts', freq: 'day',
+  l: ['Emergency cart daily check', 'الفحص اليومي لعربة الطوارئ'],
+  d: ['Cart sealed and equipment ready.', 'العربة مقفلة والأجهزة جاهزة.'],
+  basis: ['CBAHI dental centre topics: CPR and medication management. The item list is common practice, so match it to your own cart contents list.', 'مواضيع معايير سباهي لمراكز الأسنان: الإنعاش القلبي الرئوي وإدارة الأدوية. القائمة من الممارسات الشائعة، فطابقها مع محتويات عربتكم.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [c('seal','Seal intact','القفل سليم'), t('sealno','Seal number','رقم القفل'), c('aed','AED or defibrillator passes self-test, pads in date','جهاز الصدمات يجتاز الفحص الذاتي واللاصقات صالحة'), c('o2','Oxygen cylinder full, with regulator and mask','أسطوانة أكسجين ممتلئة مع المنظم والقناع'), c('bvm','Bag-valve mask, adult and child','كيس التنفس اليدوي للبالغين والأطفال'), c('suction','Portable suction works','جهاز الشفط المحمول يعمل'), c('clear','Cart easy to reach, nothing blocking it','العربة سهلة الوصول ولا يعيقها شيء')] },
+{ id: 'cartfull', g: 'emerg', units: 'carts', freq: 'month',
+  l: ['Emergency cart contents', 'محتويات عربة الطوارئ'],
+  d: ['Full count and expiry check, monthly and after each use.', 'جرد كامل وفحص الصلاحية شهرياً وبعد كل استخدام.'],
+  basis: ['CBAHI dental centre topics: CPR and medication management. Monthly is our setting.', 'مواضيع معايير سباهي لمراكز الأسنان: الإنعاش وإدارة الأدوية. التكرار الشهري اختيارنا.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
+  f: [c('drugs','Emergency medicines complete against the list','أدوية الطوارئ مكتملة حسب القائمة'), c('exp','All medicines and supplies in date','جميع الأدوية والمستلزمات صالحة'), t('next','Next item to expire, and date','أول صنف سينتهي وتاريخه'), c('airway','Airway devices, all sizes','أدوات مجرى الهواء بجميع المقاسات'), c('iv','IV and injection supplies','مستلزمات الحقن والمحاليل'), c('bp','Blood pressure, pulse oximeter and glucose meter work','أجهزة الضغط والأكسجين والسكر تعمل'), t('newseal','New seal number','رقم القفل الجديد')] },
+{ id: 'fridge', g: 'emerg', units: 'fridges', freq: 'day',
+  l: ['Medication fridge temperature', 'حرارة ثلاجة الأدوية'],
+  d: ['Twice a day, 2–8 °C.', 'مرتين يومياً، 2–8 °م.'],
+  basis: ['CBAHI dental centre topic: medication management. 2–8 °C is the usual label range for refrigerated medicines; check your product labels.', 'موضوع معايير سباهي: إدارة الأدوية. 2–8 °م هو المدى المعتاد للأدوية المبردة، وتحقق من ملصق المنتج.'], src: ['C'],
+  slots: [{ id: 'am', l: ['9:00 AM', '9:00 ص'] }, { id: 'pm', l: ['9:00 PM', '9:00 م'] }],
+  f: [n('temp','Fridge temperature','حرارة الثلاجة','°C',2,8,{neg:1})] },
+{ id: 'meds', g: 'emerg', units: 'medareas', freq: 'month',
+  l: ['Medication storage and expiry', 'تخزين الأدوية وصلاحيتها'],
+  d: ['Monthly check of anaesthetics, medicines and materials.', 'فحص شهري للتخدير والأدوية والمواد.'],
+  basis: ['CBAHI dental centre topic: medication management. Monthly is our setting.', 'موضوع معايير سباهي: إدارة الأدوية. التكرار الشهري اختيارنا.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
+  f: [c('exp','No expired medicines, anaesthetics or materials','لا أدوية أو تخدير أو مواد منتهية'), c('near','Items expiring within 3 months marked','تمييز الأصناف التي تنتهي خلال 3 أشهر'), c('lock','Medicines locked, access limited','الأدوية مقفلة والوصول محدود'), c('label','Labels clear, high-alert and look-alike items separated','الملصقات واضحة وفصل الأدوية عالية الخطورة والمتشابهة'), c('vial','Opened multi-dose vials dated','تاريخ الفتح على العبوات متعددة الجرعات'), c('clean','Storage clean, dry and off the floor','المخزن نظيف وجاف ومرفوع عن الأرض')] },
+
+/* ---------- Infection control and environment ---------- */
+{ id: 'waste', g: 'ipc', units: 'areas', freq: 'day',
+  l: ['Medical waste and sharps', 'النفايات الطبية والأدوات الحادة'],
+  d: ['Bags, boxes, labels and collection, daily.', 'الأكياس والحاويات والملصقات والجمع يومياً.'],
+  basis: ['MOH dental standards 12:01 to 12:04 and 2018 manual: colour-coded bags, sharps boxes at point of use and closed at three quarters full, bags labelled with clinic, date and time.', 'معايير وزارة الصحة 12:01 إلى 12:04 ودليل 2018: أكياس بألوان محددة، وحاويات حادة عند نقطة الاستخدام تُغلق عند امتلاء ثلاثة أرباعها، وملصق بالعيادة والتاريخ والوقت.'], src: ['G','M'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [c('seg','Yellow and black waste separated correctly','فصل النفايات الصفراء والسوداء بشكل صحيح'), c('box','Sharps boxes no more than three quarters full','حاويات الأدوات الحادة لا تتجاوز ثلاثة أرباع السعة'), c('tag','Bags closed and labelled: clinic, date, time','الأكياس مغلقة وعليها العيادة والتاريخ والوقت'), c('store','Waste store locked and clean','مخزن النفايات مقفل ونظيف'), c('pick','Waste collected by the contractor','استلام المقاول للنفايات'), n('kg','Medical waste collected','كمية النفايات الطبية','kg')] },
+{ id: 'house', g: 'ipc', units: 'areas', freq: 'day',
+  l: ['Housekeeping and waiting area', 'النظافة ومنطقة الانتظار'],
+  d: ['Shared areas, toilets and supplies, daily.', 'المناطق المشتركة ودورات المياه والمستلزمات يومياً.'],
+  basis: ['MOH audit guideline 9:01 to 9:05 and 11:03 to 11:09: respiratory hygiene signs, tissues, hand rub and masks in waiting areas; fresh cleaning solution daily; clean and dirty utility kept apart.', 'دليل التدقيق 9:01 إلى 9:05 و11:03 إلى 11:09: لوحات آداب السعال والمناديل والمعقم والكمامات في الانتظار، ومحلول تنظيف جديد يومياً، وفصل المستلزمات النظيفة عن المتسخة.'], src: ['A'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [c('wait','Waiting area has tissues, hand rub, masks and signs','منطقة الانتظار بها مناديل ومعقم وكمامات ولوحات'), c('wc','Toilets clean with soap and paper towels','دورات المياه نظيفة مع صابون ومناديل'), c('floor','Floors and high-touch surfaces cleaned','تنظيف الأرضيات والأسطح كثيرة اللمس'), c('mix','Cleaning solution freshly mixed today','تحضير محلول التنظيف اليوم'), c('mop','Mops and cloths washed and dried','غسل وتجفيف المماسح والأقمشة'), c('util','Clean and dirty utility rooms kept separate','فصل غرف المستلزمات النظيفة والمتسخة')] },
+{ id: 'hand', g: 'ipc', units: 'areas', freq: 'month', multi: 1,
+  l: ['Hand hygiene audit', 'تدقيق نظافة اليدين'],
+  d: ['Observed moments by staff group, monthly.', 'ملاحظة اللحظات حسب فئة الموظفين شهرياً.'],
+  basis: ['MOH audit guideline 7:06 and 7:07: compliance monitored and trended by staff category and area. Uses the WHO 5 moments. The 80% alert level is our setting.', 'دليل التدقيق 7:06 و7:07: متابعة الالتزام وتحليله حسب فئة الموظفين والمنطقة، وفق اللحظات الخمس لمنظمة الصحة. حد التنبيه 80% اختيارنا.'], src: ['A'],
+  slots: [{ id: 'd', l: ['Audit', 'التدقيق'] }],
+  f: [s('group','Staff group','فئة الموظفين',[['doctor','Doctors','أطباء'],['nurse','Nurses and assistants','تمريض ومساعدون'],['cssd','Sterilization','تعقيم'],['lab','Laboratory','مختبر'],['clean','Housekeeping','نظافة']]), n('opp','Opportunities observed','عدد الفرص الملاحظة','',1), n('done','Hand hygiene performed','مرات تنظيف اليدين','',0), { id:'pct', k:'calc', l:['Compliance','نسبة الالتزام'], u:'%', min:80, calc: v => v.opp > 0 && v.done != null && v.done <= v.opp ? Math.round(v.done / v.opp * 100) : null }, c('supply','Hand rub, soap and towels available, posters in place','المعقم والصابون والمناديل متوفرة والملصقات موجودة')] },
+{ id: 'dlab', g: 'ipc', units: 'labs', freq: 'day',
+  l: ['Dental laboratory check', 'فحص معمل الأسنان'],
+  d: ['Case disinfection, protection and cleanliness.', 'تطهير الحالات والحماية والنظافة.'],
+  basis: ['CBAHI dental centre topic: dental laboratory. MOH standard 7:02 asks for hand rub in the laboratory and audit item 8:03 checks its protective clothing.', 'موضوع معايير سباهي: معمل الأسنان. يطلب معيار وزارة الصحة 7:02 توفير المعقم في المعمل ويفحص البند 8:03 ملابس الحماية.'], src: ['C','G','A'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [c('in','Impressions disinfected on arrival','تطهير الطبعات عند الاستلام'), c('out','Finished cases disinfected before delivery','تطهير الحالات قبل التسليم'), c('id','Every case labelled with patient ID','كل حالة عليها هوية المريض'), c('ppe','Gowns, gloves, masks and eye protection used','استخدام المريول والقفازات والكمامات وواقي العين'), c('bench','Benches and pumice pan cleaned','تنظيف الطاولات وحوض الخفاف'), c('hand','Hand rub available','المعقم متوفر')] },
+
+/* ---------- Facility safety ---------- */
+{ id: 'gas', g: 'safety', units: 'gas', freq: 'day',
+  l: ['Compressed air and medical gas', 'الهواء المضغوط والغازات الطبية'],
+  d: ['Compressor, suction plant and cylinders, daily.', 'الضاغط ووحدة الشفط والأسطوانات يومياً.'],
+  basis: ['CBAHI dental centre topic: compressed medical gases. Items are common practice; daily is our setting.', 'موضوع معايير سباهي: الغازات الطبية المضغوطة. البنود من الممارسات الشائعة والتكرار اليومي اختيارنا.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [c('comp','Compressor running, pressure normal','الضاغط يعمل والضغط طبيعي'), n('bar','Compressor pressure','ضغط الضاغط','bar'), c('drain','Water drained from the tank','تصريف الماء من الخزان'), c('vac','Central suction running','الشفط المركزي يعمل'), c('cyl','Cylinders secured upright and labelled full or empty','الأسطوانات مثبتة وعليها ملصق ممتلئ أو فارغ'), c('leak','No leak, noise or alarm','لا تسريب أو ضجيج أو إنذار')] },
+{ id: 'eye', g: 'safety', units: 'eyewash', freq: 'week',
+  l: ['Eyewash station', 'محطة غسل العيون'],
+  d: ['Weekly flush and check.', 'تشغيل وفحص أسبوعي.'],
+  basis: ['CBAHI dental centre topic: hazardous materials. Weekly activation follows ANSI Z358.1.', 'موضوع معايير سباهي: المواد الخطرة. التشغيل الأسبوعي وفق ANSI Z358.1.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Weekly check', 'الفحص الأسبوعي'] }],
+  f: [c('flow','Water runs clear from both sides','الماء يتدفق صافياً من الجهتين'), c('path','Nothing blocking the way','لا عوائق في الطريق'), c('sign','Sign visible','اللوحة واضحة'), c('caps','Caps in place, bottle in date','الأغطية موجودة والعبوة صالحة')] },
+{ id: 'fire', g: 'safety', units: 'areas', freq: 'month',
+  l: ['Fire safety and exits', 'السلامة من الحريق والمخارج'],
+  d: ['Extinguishers, alarm, exits and lights, monthly.', 'الطفايات والإنذار والمخارج والإضاءة شهرياً.'],
+  basis: ['CBAHI dental centre topic: fire system. Items are common practice; monthly is our setting.', 'موضوع معايير سباهي: نظام الحريق. البنود من الممارسات الشائعة والتكرار الشهري اختيارنا.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
+  f: [c('ext','Extinguishers in place, gauge in green, pin and tag intact','الطفايات في مكانها والمؤشر أخضر والمسمار والبطاقة سليمان'), c('panel','Alarm panel shows no fault','لوحة الإنذار بلا أعطال'), c('exit','Exits and corridors clear, doors open freely','المخارج والممرات خالية والأبواب تفتح بسهولة'), c('light','Exit signs and emergency lights work','لوحات المخارج وإضاءة الطوارئ تعمل'), c('plan','Evacuation plans posted','خطط الإخلاء معلقة'), c('hose','Hose reels and sprinklers unobstructed','خراطيم الحريق والرشاشات غير محجوبة'), t('drill','Date of last fire drill','تاريخ آخر تمرين إخلاء')] },
+{ id: 'round', g: 'safety', units: 'areas', freq: 'month',
+  l: ['Safety round', 'جولة السلامة'],
+  d: ['Equipment tags, chemicals, spill kits and pest control.', 'بطاقات الأجهزة والمواد الكيميائية وأدوات الانسكاب ومكافحة الحشرات.'],
+  basis: ['CBAHI dental centre topics: equipment, hazardous materials, security and staff safety. MOH audit guideline 11:11 (pest control records) and 11:12 (complete, in-date spill kits). Monthly is our setting.', 'مواضيع معايير سباهي: الأجهزة والمواد الخطرة والأمن وسلامة الموظفين. دليل التدقيق 11:11 (سجلات مكافحة الحشرات) و11:12 (أدوات انسكاب مكتملة وصالحة). التكرار الشهري اختيارنا.'], src: ['C','A'],
+  slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
+  f: [c('ppm','Equipment maintenance stickers in date','بطاقات صيانة الأجهزة سارية'), c('elec','No damaged plugs, cables or sockets','لا مقابس أو أسلاك تالفة'), c('sds','Chemicals labelled, safety data sheets available','المواد الكيميائية عليها ملصقات وبيانات السلامة متوفرة'), c('spill','Spill kits complete and in date','أدوات الانسكاب مكتملة وصالحة'), c('pest','Pest control visit recorded','تسجيل زيارة مكافحة الحشرات'), c('slip','Floors dry, no trip hazards','الأرضيات جافة بلا عوائق'), c('cctv','Doors, locks and cameras work','الأبواب والأقفال والكاميرات تعمل')] },
+{ id: 'rad', g: 'safety', units: 'xray', freq: 'month',
+  l: ['Radiation safety', 'السلامة الإشعاعية'],
+  d: ['Aprons, badges, signs and equipment, monthly.', 'المراييل وأجهزة القياس واللوحات والأجهزة شهرياً.'],
+  basis: ['CBAHI dental centre topics: radiology services and radiation safety program. Items are common practice; monthly is our setting.', 'مواضيع معايير سباهي: خدمات الأشعة وبرنامج السلامة الإشعاعية. البنود من الممارسات الشائعة والتكرار الشهري اختيارنا.'], src: ['C'],
+  slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
+  f: [c('apron','Lead aprons and thyroid collars undamaged, hung properly','المراييل وواقيات الغدة سليمة ومعلقة بشكل صحيح'), c('badge','Staff wear dosimeter badges, readings on file','الموظفون يرتدون مقاييس الجرعة والقراءات محفوظة'), c('sign','Radiation and pregnancy signs posted','لوحات الإشعاع والحمل معلقة'), c('lic','Licence and calibration in date','الترخيص والمعايرة ساريان'), c('door','Warning light and door work','ضوء التحذير والباب يعملان'), c('sensor','Sensors covered and disinfected between patients','تغطية وتطهير الحساسات بين المرضى')] },
+];
+const GROUPS = { clinic: ['Clinics', 'العيادات'], cssd: ['Sterilization', 'التعقيم'], emerg: ['Emergency and medication', 'الطوارئ والأدوية'], ipc: ['Infection control', 'مكافحة العدوى'], safety: ['Facility safety', 'سلامة المنشأة'] };
+const UNIT_LISTS = {
+  autoclaves: [['Sterilizers', 'المعقمات'], ['Sterilizer 1']], washers: [['Ultrasonic cleaners and washers', 'الأجهزة فوق الصوتية والغسالات'], ['Ultrasonic 1']],
+  cssd: [['Sterilization rooms', 'غرف التعقيم'], ['CSSD']], stores: [['Sterile and supply storage rooms', 'مخازن المواد المعقمة والمستلزمات'], ['Sterile storage']],
+  carts: [['Emergency carts', 'عربات الطوارئ'], ['Emergency cart 1']], fridges: [['Medication fridges', 'ثلاجات الأدوية'], ['Fridge 1']], medareas: [['Medication storage areas', 'مناطق تخزين الأدوية'], ['Medication store']],
+  areas: [['Shared areas or floors', 'المناطق المشتركة أو الأدوار'], ['Sijam 1']], labs: [['Dental laboratories', 'معامل الأسنان'], ['Dental lab']], gas: [['Compressor and gas rooms', 'غرف الضاغط والغازات'], ['Compressor room']],
+  eyewash: [['Eyewash stations', 'محطات غسل العيون'], ['Eyewash 1']], xray: [['X-ray rooms or units', 'غرف أو أجهزة الأشعة'], ['X-ray 1']],
+};
+/* CBAHI dental centre topics, and how this system covers each one */
+const COVER = [
+  [['Leadership and quality', 'القيادة والجودة'], [
+    [['Quality improvement and risk management', 'تحسين الجودة وإدارة المخاطر'], ['*'], ['Completion rates and corrective actions come from the Reports and Issues pages. The quality plan itself is a document.', 'نسب الإنجاز والإجراءات التصحيحية من صفحتي التقارير والملاحظات. أما خطة الجودة فوثيقة مستقلة.']],
+    [['Governance, scope, staffing, ethics, patient rights, billing, contracts', 'الحوكمة ونطاق الخدمة والموظفون والأخلاقيات وحقوق المرضى والفوترة والعقود'], [], ['Policies, licences and staff files. Not checklists.', 'سياسات وتراخيص وملفات موظفين، وليست قوائم فحص.']] ]],
+  [['Provision of care', 'تقديم الرعاية'], [
+    [['CPR', 'الإنعاش القلبي الرئوي'], ['cart', 'cartfull'], ['Also keep staff life support certificates.', 'احتفظوا أيضاً بشهادات الإنعاش للموظفين.']],
+    [['Medication management', 'إدارة الأدوية'], ['fridge', 'meds'], ['Also keep the formulary and medication policy.', 'احتفظوا أيضاً بقائمة الأدوية وسياستها.']],
+    [['Radiology and radiation safety', 'الأشعة والسلامة الإشعاعية'], ['rad'], ['Also keep licences and dosimeter reports.', 'احتفظوا أيضاً بالتراخيص وتقارير مقاييس الجرعة.']],
+    [['Informed consent', 'الموافقة المستنيرة'], [], ['Covered by Sijam E-Forms.', 'مغطى بنماذج سجام الإلكترونية.']],
+    [['Access, assessment and moderate sedation', 'الوصول والتقييم والتهدئة المتوسطة'], [], ['Belongs in the patient file, not here.', 'مكانها ملف المريض وليس هنا.']] ]],
+  [['Dental laboratory', 'معمل الأسنان'], [ [['Patient identification, safety and security', 'تعريف المريض والسلامة والأمن'], ['dlab'], ['', '']] ]],
+  [['Information management', 'إدارة المعلومات'], [ [['Records retention', 'حفظ السجلات'], ['*'], ['Entries are dated, signed by name, and corrections keep the earlier values.', 'كل تسجيل مؤرخ وباسم صاحبه، والتصحيحات تحتفظ بالقيم السابقة.']], [['Patient files and confidentiality', 'ملفات المرضى والسرية'], [], ['No patient data is kept in this system.', 'لا تُحفظ بيانات مرضى في هذا النظام.']] ]],
+  [['Infection prevention and control', 'مكافحة العدوى'], [
+    [['Infection control program', 'برنامج مكافحة العدوى'], ['surface', 'suction', 'house'], ['Also keep the annual plan and quarterly committee minutes.', 'احتفظوا أيضاً بالخطة السنوية ومحاضر اللجنة الربعية.']],
+    [['Hand hygiene program', 'برنامج نظافة اليدين'], ['hand'], ['', '']],
+    [['Personal protective equipment', 'معدات الوقاية الشخصية'], ['dlab'], ['Clinic use is observed during audits; training records are separate.', 'يُلاحظ الاستخدام في العيادات أثناء التدقيق، وسجلات التدريب مستقلة.']],
+    [['Water safety', 'سلامة المياه'], ['water', 'lab500'], ['Also keep the water tank cleaning contract.', 'احتفظوا أيضاً بعقد تنظيف خزانات المياه.']],
+    [['Sterilization services', 'خدمات التعقيم'], ['steril', 'load', 'spore', 'cssdenv', 'ultra', 'store'], ['', '']],
+    [['Medical waste', 'النفايات الطبية'], ['waste'], ['Also keep the contractor’s manifests.', 'احتفظوا أيضاً ببيانات تسليم المقاول.']],
+    [['Sharps injuries and employee health', 'إصابات الأدوات الحادة وصحة الموظفين'], [], ['Left out on purpose. These are private health records and belong in a restricted file.', 'مستبعدة عمداً لأنها سجلات صحية خاصة مكانها ملف مقيد الوصول.']] ]],
+  [['Facility management and safety', 'إدارة المنشأة والسلامة'], [
+    [['Safety program, patients, families and staff', 'برنامج السلامة للمرضى والأسر والموظفين'], ['round', 'climate'], ['', '']],
+    [['Fire system', 'نظام الحريق'], ['fire'], ['Also keep drill reports and the Civil Defense certificate.', 'احتفظوا أيضاً بتقارير الإخلاء وشهادة الدفاع المدني.']],
+    [['Security', 'الأمن'], ['round'], ['', '']],
+    [['Medical and dental equipment', 'الأجهزة الطبية وأجهزة الأسنان'], ['room', 'round'], ['Also keep the inventory and maintenance contracts.', 'احتفظوا أيضاً بقائمة الأجهزة وعقود الصيانة.']],
+    [['Hazardous materials', 'المواد الخطرة'], ['round', 'eye'], ['', '']],
+    [['Compressed medical gases', 'الغازات الطبية المضغوطة'], ['gas'], ['', '']] ]],
+];
+
+/* =====================================================================
+   APP. Records: one document per form, place and period.
+   records/{form}~{unit}~{period}  { form, unit, period, days: { 'YYYY-MM-DD': { slotKey: entry } }, verify }
+   period is 'YYYY-MM' for daily forms and load logs, 'YYYY' for weekly, monthly and six-monthly forms.
+   entry = { v:{item:value}, by, id, at, note, act, bad:[item], closed, fix:{by,at,text}, prev:{time:old entry} }
+   issues/{form}~{unit}~{date}~{slot}  open problems, closed from the Issues page.
+   settings/main  staff, places, limits.
+   ===================================================================== */
+const APP = { v: '1.0.0', date: '2026-12-22' };
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+const esc = x => String(x ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem('sijam-cbahi-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sijam-cbahi-' + k, JSON.stringify(v)); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem('sijam-cbahi-' + k); } catch {} } };
+let lang = ls.get('lang', 'en');
+const L = x => Array.isArray(x) ? (lang === 'ar' ? x[1] : x[0]) : x;
+const T = (en, ar) => lang === 'ar' ? ar : en;
+const pad = x => String(x).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const dt = x => { const [y, m, d] = x.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+const add = (x, k) => { const d = dt(x); d.setDate(d.getDate() + k); return ymd(d); };
+const loc = () => lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+const nice = x => dt(x).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const niceM = x => dt(x + '-01').toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
+const time = iso => new Date(iso).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' });
+const stamp = iso => new Date(iso).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const LOGO = $('nav img').src;
+
+/* ---------- Store ---------- */
+const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) ? o[k] : {}, b[k]) : b[k]; return o; };
+const Store = {
+  mode: 'wait', db: null, rec: new Map(), iss: new Map(), set: {}, setSeen: false, got: new Set(), chain: {}, unsub: [],
+  async start() {
+    if (!window.claude?.use) return this.local();
+    const slow = setTimeout(() => note(T('Cannot reach the shared records yet. Nothing can be saved until it connects.', 'تعذر الوصول إلى السجلات المشتركة حتى الآن. لا يمكن الحفظ قبل الاتصال.')), 10000);
+    this.db = await claude.use('db').catch(() => null);
+    if (!this.db) { clearTimeout(slow); this.mode = 'off'; note(T('Shared records are not available. Sign in to Claude with an account that has access, then open this page again. Nothing can be saved now.', 'السجلات المشتركة غير متاحة. سجّل الدخول إلى Claude بحساب لديه صلاحية ثم افتح الصفحة من جديد. لا يمكن الحفظ الآن.')); render(); return; }
+    this.mode = 'db';
+    const user = await claude.use('user').catch(() => null);
+    this.canWrite = user ? await user.can('data.write').catch(() => null) : null;
+    this.canSet = user ? await user.canEdit().catch(() => true) : true;
+    const fail = e => { clearTimeout(slow); note(T('The connection to the shared records was lost. Reopen the page before recording.', 'انقطع الاتصال بالسجلات المشتركة. أعد فتح الصفحة قبل التسجيل.')); };
+    let n = 0; const ok = s => { if (!s.metadata.fromCache && ++n >= 3) { clearTimeout(slow); note(this.canWrite === false ? T('View only. Ask the owner for permission to record.', 'للعرض فقط. اطلب من المالك صلاحية التسجيل.') : ''); } };
+    this.db.doc('settings/main').onSnapshot(s => { this.set = s.exists ? s.data() : {}; if (!s.metadata.fromCache) this.setSeen = true; ok(s); render(1); }, fail);
+    this.db.collection('issues').where('open', '==', true).onSnapshot(s => { this.iss = new Map(s.docs.map(d => [d.id, d.data()])); ok(s); render(1); }, fail);
+    this.watch(ok, fail);
+  },
+  watch(ok = () => {}, fail = () => {}) {
+    this.day = today(); const now = livePeriods(this.day);
+    this.unsub.forEach(f => f());
+    this.unsub = [this.db.collection('records').where('period', 'in', now).onSnapshot(s => { s.docs.forEach(d => this.rec.set(d.id, d.data())); if (!s.metadata.fromCache) now.forEach(p => this.got.add(p)); ok(s); render(1); }, fail)];
+  },
+  local() {
+    this.mode = 'local'; const d = ls.get('data', {}); this.setSeen = true; this.set = d.settings || {};
+    this.rec = new Map(Object.entries(d.records || {})); this.iss = new Map(Object.entries(d.issues || {}));
+    note(T('Saved on this device only. Use the shared page in Claude so every nurse sees the same records.', 'الحفظ على هذا الجهاز فقط. استخدم الصفحة المشتركة في Claude ليرى الجميع السجلات نفسها.')); render();
+  },
+  flush() { return ls.set('data', { settings: this.set, records: Object.fromEntries(this.rec), issues: Object.fromEntries(this.iss) }); },
+  async need(p) { // load older periods once
+    if (this.mode !== 'db' || this.got.has(p)) return true;
+    const s = await this.db.collection('records').where('period', '==', p).get();
+    s.docs.forEach(d => this.rec.set(d.id, d.data())); this.got.add(p); return true;
+  },
+  write(path, patch, base) { // one write at a time per document, merging into what is stored
+    const run = async () => {
+      if (this.mode === 'local') return;
+      if (this.mode !== 'db') throw { code: 'unavailable' };
+      const ref = this.db.doc(path), go = async () => (await ref.get()).exists ? ref.update(patch) : ref.set({ ...base, ...merge(base || {}, patch) });
+      try { await go(); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 600 + Math.random() * 600)); await go(); }
+    };
+    return this.chain[path] = (this.chain[path] || Promise.resolve()).catch(() => {}).then(run);
+  },
+  async record(f, u, p, patch) { const id = rid(f, u, p), base = { form: f.id, unit: u.id, period: p, days: {} }; await this.write('records/' + id, patch, base); this.rec.set(id, merge(this.rec.get(id) || base, patch)); if (this.mode === 'local' && !this.flush()) throw { code: 'quota_exceeded' }; },
+  async issue(id, patch) { await this.write('issues/' + id, patch, {}); const x = merge(this.iss.get(id) || {}, patch); x.open ? this.iss.set(id, x) : this.iss.delete(id); if (this.mode === 'local') this.flush(); },
+  async settings(patch) { await this.write('settings/main', patch, {}); this.set = merge(this.set, patch); if (this.mode === 'local') this.flush(); },
+};
+const errText = e => e?.code === 'quota_exceeded' ? T('Storage is full. Save a backup from Setup and tell the administrator.', 'المساحة ممتلئة. احفظ نسخة من الإعدادات وأبلغ المسؤول.') : e?.code === 'invalid_argument' ? T('Not saved. This account may not have permission to record.', 'لم يُحفظ. قد لا يملك هذا الحساب صلاحية التسجيل.') : T('Not saved. Check the connection and try again.', 'لم يُحفظ. تحقق من الاتصال وحاول مرة أخرى.');
+
+/* ---------- Settings and places ---------- */
+const S = () => Store.set;
+const closedDays = () => S().closed || [5]; // Friday
+const isOff = d => closedDays().includes(dt(d).getDay());
+const isOn = f => !(S().off || []).includes(f.id);
+const live = () => FORMS.filter(isOn);
+const F = id => FORMS.find(f => f.id === id);
+const listOf = k => (S().units?.[k] || UNIT_LISTS[k][1].map((x, i) => ({ id: k + (i + 1), name: x })));
+const clinics = () => Array.from({ length: S().clinics || 26 }, (_, i) => ({ id: 'c' + (i + 1), n: i + 1, name: T('Clinic ', 'عيادة ') + (i + 1) }));
+const units = f => f.units === 'clinics' ? clinics() : f.units === 'climate' ? [...clinics(), ...listOf('stores')] : listOf(f.units);
+const slotF = (f, sl) => { const base = sl.f || f.f; if (f.id !== 'room') return base; const x = S().room || {}; return [...base.filter(i => !(x.hide || []).includes(i.id)), ...(x.extra || []).map(e => ({ id: e.id, k: 'c', l: [e.name, e.name] }))]; };
+const limit = (f, u, i) => { // limits: setting for this kind of place, then the form's own
+  const store = f.id === 'climate' && !/^c\d+$/.test(u.id), key = f.id + (store ? '-store' : '') + '.' + i.id, o = S().limits?.[key];
+  const d = store ? (i.id === 'temp' ? [22, 24] : [null, 70]) : [i.min ?? null, i.max ?? null];
+  return o ? [o.min, o.max] : d;
+};
+const limText = ([a, b], u = '') => a == null && b == null ? T('no limit set', 'لا يوجد حد') : a == null ? T('up to ', 'حتى ') + b + u : b == null ? T('at least ', 'على الأقل ') + a + u : `${a}–${b}${u}`;
+
+/* ---------- Periods and status ---------- */
+const perOf = (f, d) => ['day', 'event'].includes(f.freq) ? d.slice(0, 7) : d.slice(0, 4);
+const livePeriods = d => [...new Set([d.slice(0, 7), add(d, -7).slice(0, 7), d.slice(0, 4), String(+d.slice(0, 4) - 1)])];
+const rid = (f, u, p) => `${f.id}~${u.id}~${p}`;
+const doc = (f, u, p) => Store.rec.get(rid(f, u, p));
+const wk = d => { const k = (dt(d).getDay() + 1) % 7; return [add(d, -k), add(d, 6 - k)]; }; // Saturday to Friday
+const range = (fr, d) => { const y = d.slice(0, 4), m = +d.slice(5, 7); return fr === 'week' ? wk(d) : fr === 'month' ? [d.slice(0, 7) + '-01', d.slice(0, 7) + '-31'] : fr === 'half' ? (m < 7 ? [y + '-01-01', y + '-06-30'] : [y + '-07-01', y + '-12-31']) : [d, d]; };
+function entries(f, u, a, b) { // [{date,key,e}] sorted, between two dates
+  const out = []; for (const p of new Set([perOf(f, a), perOf(f, b)])) { const D = doc(f, u, p)?.days || {}; for (const d in D) if (d >= a && d <= b) for (const k in D[d]) out.push({ date: d, key: k, e: D[d][k] }); }
+  return out.sort((x, y) => (x.date + x.e.at).localeCompare(y.date + y.e.at));
+}
+const isKey = (k, sl) => k === sl.id || k.startsWith(sl.id + '_');
+function slotEntry(f, u, d, sl) { const fr = sl.freq || f.freq, [a, b] = range(fr === 'event' ? 'day' : fr, d); return entries(f, u, a, b).filter(x => isKey(x.key, sl)).pop(); }
+const isBad = e => !!(e?.bad?.length && !e.fix);
+const dueText = f => ({ day: f.slots.length > 1 ? T('Daily', 'يومي') + ` · ${f.slots.length}×` : T('Daily', 'يومي'), week: T('Weekly', 'أسبوعي'), month: T('Monthly', 'شهري'), half: T('Every 6 months', 'كل 6 أشهر'), event: T('Each load', 'كل حمولة') }[f.freq]);
+function unitState(f, u, d) {
+  const xs = f.slots.map(sl => slotEntry(f, u, d, sl)), must = f.slots.map((sl, i) => sl.freq !== 'week' || !!xs[i]);
+  const done = xs.filter(Boolean).length, need = must.filter(Boolean).length;
+  return { xs, done, need, st: xs.some(x => isBad(x?.e)) ? 'bad' : !done ? '' : xs.every((x, i) => x || !must[i]) ? 'ok' : 'part' };
+}
+function progress(f, d) { const us = units(f), st = us.map(u => unitState(f, u, d)); return { n: us.length, done: st.filter(x => x.st === 'ok' || (x.st === 'bad' && x.xs.every((e, i) => e || f.slots[i].freq === 'week'))).length, bad: st.filter(x => x.st === 'bad').length, any: st.reduce((a, x) => a + x.done, 0) }; }
+
+/* ---------- Shell ---------- */
+let route = { v: 'today' }, day = today(), draft = null, sheetSel = ls.get('sheet', {});
+const note = x => { $('#note').textContent = x; };
+let tt; const toast = (x, bad) => { const e = $('#toast'); e.textContent = x; e.className = bad ? 'bad' : ''; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, bad ? 6000 : 2600); };
+const who = () => ls.get('who', null);
+const NAV = [['today', ['Today', 'اليوم']], ['issues', ['Issues', 'الملاحظات']], ['sheets', ['Monthly sheets', 'الكشوف الشهرية']], ['reports', ['Reports', 'التقارير']], ['cbahi', ['CBAHI coverage', 'تغطية سباهي']], ['setup', ['Setup', 'الإعدادات']]];
+function shell() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('#links').innerHTML = NAV.map(([v, l]) => `<a href="#${v}"${route.v === v || (v === 'today' && route.v === 'form') ? ' aria-current="page"' : ''}>${L(l)}${v === 'issues' && Store.iss.size ? `<span class="n">${Store.iss.size}</span>` : ''}</a>`).join('');
+  $('#lang').textContent = lang === 'ar' ? 'English' : 'العربية';
+  $('#foot').textContent = `v${APP.v} UAT · ` + T('Developed by Gaspur Saraji', 'تطوير Gaspur Saraji');
+  const d = $('#day'); d.max = today(); if (d !== document.activeElement) d.value = day; d.setAttribute('aria-label', T('Date', 'التاريخ')); d.hidden = !['today', 'form'].includes(route.v);
+  const w = $('#who'), cur = who(), st = (S().staff || []).filter(x => x.name);
+  if (w !== document.activeElement) { w.setAttribute('aria-label', T('Checked by', 'الفاحص'));
+    w.innerHTML = `<option value="">${T('Who is checking?', 'من الفاحص؟')}</option>` + st.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.no ? ' · ' + esc(x.no) : ''}</option>`).join('') + (cur && !st.some(x => x.id === cur.id) ? `<option value="${esc(cur.id)}">${esc(cur.name)}</option>` : '') + `<option value="+">${T('Another name…', 'اسم آخر…')}</option>`;
+    w.value = cur?.id || ''; }
+}
+function render(soft) { // soft: new data arrived; never redraw a form that is being filled in
+  shell();
+  if (soft && (draft || ['setup'].includes(route.v) || $('#view').contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) return;
+  ({ today: vToday, form: vForm, issues: vIssues, sheets: vSheets, reports: vReports, cbahi: vCover, setup: vSetup }[route.v] || vToday)();
+}
+function go() {
+  const h = location.hash.slice(1) || 'today', m = h.match(/^form-(\w+)$/); draft = null;
+  route = m && F(m[1]) ? { v: 'form', f: F(m[1]) } : { v: NAV.some(x => x[0] === h) ? h : 'today' };
+  document.body.classList.remove('nav'); scrollTo(0, 0); render();
+}
+
+/* ---------- Today ---------- */
+function vToday() {
+  const off = isOff(day), fs = live();
+  const due = fs.filter(f => f.freq !== 'event').map(f => [f, progress(f, day)]), tot = due.filter(x => x[0].freq === 'day'), n = tot.reduce((a, x) => a + x[1].n, 0), dn = tot.reduce((a, x) => a + x[1].done, 0);
+  $('#view').innerHTML = `<div class="row"><div class="grow"><h1>${esc(nice(day))}</h1><p class="mu">${off ? T('Weekly closed day. You can still record if a clinic is open.', 'يوم الإغلاق الأسبوعي. يمكنك التسجيل إذا كانت عيادة مفتوحة.') : `${dn} ${T('of', 'من')} ${n} ${T('daily checks complete', 'فحص يومي مكتمل')}`}</p></div>
+    ${Store.iss.size ? `<a class="btn" href="#issues">${Store.iss.size} ${T('open issues', 'ملاحظات مفتوحة')}</a>` : ''}</div>` +
+    Object.entries(GROUPS).map(([g, l]) => { const xs = fs.filter(f => f.g === g); return xs.length ? `<h2 class="gh">${L(l)}</h2><div class="forms">` + xs.map(f => { const p = progress(f, day);
+      return `<a class="fc" href="#form-${f.id}"><span class="row"><b class="grow">${L(f.l)}</b><span class="tag">${dueText(f)}</span></span><span class="mu sm">${L(f.d)}</span>` + (f.freq === 'event' ? `<span class="sm">${units(f).reduce((a, u) => a + entries(f, u, day, day).length, 0)} ${T('recorded on this day', 'مسجلة في هذا اليوم')}</span>` : `<span class="row sm bar-t"><span class="grow">${p.done} / ${p.n}</span>${p.bad ? `<span class="tag bad">${p.bad} ${T('with issues', 'بها ملاحظات')}</span>` : p.done === p.n ? `<span class="tag ok">${T('Complete', 'مكتمل')}</span>` : ''}</span><span class="bar"><i style="width:${p.n ? p.done / p.n * 100 : 0}%"></i></span>`) + '</a>'; }).join('') + '</div>' : ''; }).join('');
+}
+
+/* ---------- Form: pick a place, then fill in ---------- */
+const uName = (f, u) => u.name;
+function vForm() {
+  const f = route.f, us = units(f);
+  if (!isOn(f)) { $('#view').innerHTML = `<p>${T('This form is switched off in Setup.', 'هذا النموذج موقوف من الإعدادات.')}</p>`; return; }
+  if (draft) return vEntry();
+  $('#view').innerHTML = `<a href="#today">${T('All forms', 'كل النماذج')}</a><h1 style="margin-top:8px">${L(f.l)}</h1><p class="mu">${esc(nice(day))} · ${dueText(f)}. ${T('Choose a place to record.', 'اختر المكان للتسجيل.')}</p>
+    <div class="units">${us.map(u => { const s = unitState(f, u, day), x = s.xs.find(Boolean);
+      return `<button class="u ${f.freq === 'event' ? '' : s.st}" data-u="${esc(u.id)}"><b>${esc(uName(f, u))}</b><span class="sm">${f.freq === 'event' ? entries(f, u, day, day).length + ' ' + T('loads', 'حمولات') : s.st === 'bad' ? T('Has an issue', 'بها ملاحظة') : s.st === 'ok' ? '✓ ' + esc(s.xs.filter(Boolean).pop().e.by) : s.st === 'part' ? `${s.done} / ${f.slots.length} ${T('done', 'تم')}` : T('Not done', 'لم يتم')}</span></button>`; }).join('')}</div>
+    <div class="card"><h2>${T('Why this form exists', 'سبب وجود هذا النموذج')}</h2><p style="margin-top:6px">${L(f.basis)}</p><p class="sm" style="margin-top:8px">${f.src.map(k => `<a href="${esc(SRC[k][1])}">${SRC[k][0]}</a>`).join('<br>')}</p></div>`;
+  $$('.u').forEach(b => b.onclick = () => { if (Store.mode === 'wait') return toast(T('Still connecting. Try again in a moment.', 'جارٍ الاتصال. حاول بعد لحظات.'), 1); openEntry(f, us.find(u => u.id === b.dataset.u)); });
+}
+const dkey = () => `draft-${draft.f.id}-${draft.u.id}-${draft.date}-${draft.sl.id}`;
+const keepDraft = () => ls.set(dkey(), { v: draft.v, note: draft.note, act: draft.act });
+function openEntry(f, u, slot) {
+  const h = new Date().getHours(), st = unitState(f, u, day);
+  const sl = slot || f.slots.find((x, i) => !st.xs[i] && (x.id !== 'pm' || h >= 15) && (x.id !== 'end' || h >= 12 || day < today())) || f.slots.find((x, i) => !st.xs[i] && x.freq !== 'week') || f.slots[0];
+  const multi = f.freq === 'event' || f.multi, ex = multi ? null : slotEntry(f, u, day, sl), D = doc(f, u, perOf(f, day))?.days || {};
+  draft = { f, u, sl, date: day, ex, multi, v: ex ? { ...ex.e.v } : {}, note: ex?.e.note || '', act: ex?.e.act || '' };
+  if (!ex && !multi) { // items marked not applicable last time stay so
+    const last = Object.keys(D).sort().reverse().map(d => D[d][sl.id]).find(e => e && !e.closed); if (last) for (const k in last.v) if (last.v[k] === 'na') draft.v[k] = 'na'; }
+  const kept = ls.get(dkey(), null); if (kept) { Object.assign(draft, kept); draft.kept = 1; }
+  render(); scrollTo(0, 0);
+}
+const numOf = x => { const y = String(x ?? '').replace(/[٠-٩]/g, m => m.charCodeAt(0) - 1632).replace(/[٫,]/g, '.').trim(); return y === '' ? null : /^-?\d+(\.\d+)?$/.test(y) ? +y : NaN; };
+function judge(f, u, sl, v) { // which items are missing an answer, and which are problems
+  const miss = [], bad = [], nums = {}; const fs = slotF(f, sl);
+  fs.forEach(i => { if (i.k === 'n') nums[i.id] = numOf(v[i.id]); });
+  for (const i of fs) { const x = v[i.id];
+    if (i.k === 'c') { if (!x) miss.push(i.id); else if (['n', 'nc', 'nf'].includes(x)) bad.push(i.id); }
+    else if (i.k === 's') { if (!x) miss.push(i.id); else if (i.bad.includes(x)) bad.push(i.id); }
+    else if (i.k === 'n') { const y = nums[i.id]; if (y == null || Number.isNaN(y)) miss.push(i.id); else { const [a, b] = limit(f, u, i); if ((a != null && y < a) || (b != null && y > b)) bad.push(i.id); } }
+    else if (i.k === 'calc') { const y = i.calc(nums); if (y == null) miss.push(i.id); else { const [a, b] = limit(f, u, i); if ((a != null && y < a) || (b != null && y > b)) bad.push(i.id); } }
+    else if (i.req && !String(x || '').trim()) miss.push(i.id); }
+  return { miss, bad, nums };
+}
+const OPT = { kg: 1, press: 1, bar: 1 }; // readings that may be left blank
+const missing = (f, j) => j.miss.filter(i => !(OPT[i] && f.id !== 'load' && Number.isNaN(j.nums[i]) === false));
+const MARK = { y: '✓', n: '✗', nc: '✗', nf: '✗', na: 'N/A' };
+const WHY = { n: ['Missing', 'غير موجود'], nc: ['Not clean', 'غير نظيف'], nf: ['Not working', 'لا يعمل'] };
+function vEntry() {
+  const { f, u, sl, v, ex } = draft, fs = slotF(f, sl), checks = fs.filter(i => i.k === 'c');
+  $('#view').innerHTML = `<button class="btn" id="bk">${T('Back to', 'رجوع إلى')} ${L(f.l)}</button>
+  <div class="card"><div class="row"><div class="grow"><h1>${esc(uName(f, u))}</h1><p class="mu">${L(f.l)} · ${esc(nice(draft.date))}</p></div>${ex ? `<span class="tag ok">${T('Recorded by', 'سجّله')} ${esc(ex.e.by)} · ${esc(stamp(ex.e.at))}</span>` : ''}</div>
+  ${f.slots.length > 1 ? `<div class="seg" style="margin-top:12px">${f.slots.map(x => `<button data-sl="${x.id}" aria-pressed="${x === sl}">${slotEntry(f, u, draft.date, x) ? '✓ ' : ''}${L(x.l)}</button>`).join('')}</div>` : ''}
+  ${ex?.e.closed ? `<p style="margin-top:12px"><span class="tag">${T('Recorded as not in use', 'مسجل كغير مستخدم')}</span></p>` : ''}${draft.kept ? `<p class="sm mu" style="margin-top:10px">${T('Your unsaved answers were kept.', 'تم الاحتفاظ بإجاباتك غير المحفوظة.')}</p>` : ''}
+  ${checks.length > 4 ? `<div class="row" style="margin:14px 0 4px"><button class="btn" id="all">${T('Mark the rest ✓', 'ضع ✓ للباقي')}</button><span class="mu sm">✓ ${T('available', 'متوفر')} · ✗ ${T('missing', 'غير متوفر')} · N/A ${T('not used in this room', 'لا ينطبق')}</span></div>` : ''}
+  <div id="its" style="margin-top:10px">${fs.map(i => `<div class="it" data-i="${esc(i.id)}"></div>`).join('')}</div>
+  <div id="probs"></div>
+  <label style="margin-top:14px">${T('Comment', 'ملاحظة')}<input id="nt" maxlength="400" value="${esc(draft.note)}"></label>
+  <div class="savebar"><button class="btn p" id="save"></button>${draft.multi ? '' : `<button class="btn" id="closed">${T('Not in use today', 'غير مستخدم اليوم')}</button>`}<span class="sm mu" id="left"></span></div></div>
+  ${draft.multi ? history(f, u) : ''}`;
+  fs.forEach(paint); probs();
+  $('#bk').onclick = () => { draft = null; render(); };
+  $$('[data-sl]').forEach(b => b.onclick = () => openEntry(f, u, f.slots.find(x => x.id === b.dataset.sl)));
+  if ($('#all')) $('#all').onclick = () => { checks.forEach(i => { if (!v[i.id]) { v[i.id] = 'y'; paint(i); } }); keepDraft(); probs(); };
+  $('#nt').oninput = e => { draft.note = e.target.value; keepDraft(); };
+  $('#save').onclick = () => save(false); if ($('#closed')) $('#closed').onclick = () => save(true);
+}
+function paint(i) {
+  const el = $(`.it[data-i="${CSS.escape(i.id)}"]`), { v, f, u } = draft, x = v[i.id]; if (!el) return;
+  const name = L(i.l) + (i.k === 'n' || i.k === 'calc' ? ` <span class="mu sm">${esc(limText(limit(f, u, i), i.u === '%' || i.u === '°C' ? i.u : i.u ? ' ' + i.u : ''))}</span>` : '');
+  const set = y => { v[i.id] = y; keepDraft(); paint(i); probs(); };
+  if (i.k === 'c') {
+    const b = ['n', 'nc', 'nf'].includes(x);
+    el.innerHTML = `<span class="q">${name}</span><span class="mk" role="group" aria-label="${esc(L(i.l))}"><button data-v="y" aria-pressed="${x === 'y'}" aria-label="${T('Available', 'متوفر')}">✓</button><button data-v="n" aria-pressed="${b}" aria-label="${T('Missing or problem', 'غير متوفر أو به مشكلة')}">✗</button><button data-v="na" aria-pressed="${x === 'na'}" aria-label="${T('Not applicable', 'لا ينطبق')}">N/A</button></span>` + (b && f.id === 'room' ? `<span class="seg why">${Object.entries(WHY).map(([k, l]) => `<button data-w="${k}" aria-pressed="${x === k}">${L(l)}</button>`).join('')}</span>` : '');
+    $$('[data-v]', el).forEach(q => q.onclick = () => { set(q.dataset.v); $(`[data-v="${q.dataset.v}"]`, el)?.focus({ preventScroll: true }); }); $$('[data-w]', el).forEach(q => q.onclick = () => set(q.dataset.w));
+  } else if (i.k === 's') {
+    el.innerHTML = `<span class="q">${name}</span><span class="seg">${i.opts.map(o => `<button data-o="${o[0]}" aria-pressed="${x === o[0]}">${T(o[1], o[2])}</button>`).join('')}</span>`; $$('[data-o]', el).forEach(q => q.onclick = () => set(q.dataset.o));
+  } else if (i.k === 'calc') { el.innerHTML = `<span class="q">${name}</span><b class="cv"></b>`;
+  } else {
+    el.innerHTML = i.k === 'n' ? `<label for="f-${i.id}">${name}</label><span class="num"><input id="f-${i.id}" inputmode="${i.neg ? 'text' : 'decimal'}" autocomplete="off" value="${esc(x)}"><span>${esc(i.u)}</span></span>` : `<label class="why">${name}<input id="f-${i.id}" maxlength="200" value="${esc(x)}"></label>`;
+    $('input', el).oninput = e => { v[i.id] = e.target.value; keepDraft(); probs(); };
+  }
+}
+function probs() {
+  const { f, u, sl, v } = draft, j = judge(f, u, sl, v), fs = slotF(f, sl), m = missing(f, j);
+  fs.filter(i => i.k === 'calc').forEach(i => { const c = i.calc(j.nums), e = $(`.it[data-i="${i.id}"] .cv`); if (e) e.textContent = c == null ? '–' : c + i.u; });
+  const box = $('#probs'), names = fs.filter(i => j.bad.includes(i.id)).map(i => L(i.l)).join(T(', ', '، '));
+  if (!j.bad.length) box.innerHTML = ''; else { if (!$('#act')) { box.innerHTML = `<div class="warnbox"><p><b id="pn"></b></p><label style="margin-top:8px">${T('What was done about it?', 'ما الإجراء المتخذ؟')}<textarea id="act" rows="2" maxlength="500"></textarea></label><p class="sm mu" style="margin-top:6px">${T('This stays on the Issues page until someone closes it.', 'تبقى في صفحة الملاحظات حتى يغلقها أحد.')}</p></div>`; $('#act').value = draft.act; $('#act').oninput = e => { draft.act = e.target.value; keepDraft(); }; } $('#pn').textContent = T('Problem: ', 'مشكلة: ') + names; }
+  const multi = units(f).length > 1; $('#save').textContent = draft.multi ? T('Save entry', 'حفظ التسجيل') : multi ? T('Save, next place', 'حفظ ثم التالي') : T('Save', 'حفظ');
+  $('#left').textContent = m.length ? `${m.length} ${T('left to answer', 'متبقية')}` : '';
+}
+function history(f, u) {
+  const [a, b] = range(f.freq === 'event' ? 'day' : f.freq, draft.date), xs = entries(f, u, a, b); if (!xs.length) return '';
+  return `<div class="card"><h2>${T('Already recorded', 'المسجل سابقاً')}</h2>${xs.map(x => `<div class="it"><span>${esc(slotF(f, f.slots[0]).filter(i => i.k !== 'c' && x.e.v[i.id] != null && x.e.v[i.id] !== '').map(i => `${L(i.l)}: ${show(i, x.e.v[i.id])}`).join(' · '))}</span><span class="sm mu">${esc(x.e.by)} · ${esc(stamp(x.e.at))}</span></div>`).join('')}</div>`;
+}
+const show = (i, x) => x == null || x === '' ? '' : i.k === 'c' ? MARK[x] || x : i.k === 's' ? L((o => o ? [o[1], o[2]] : x)(i.opts.find(o => o[0] === x))) : i.k === 'n' || i.k === 'calc' ? x + (i.u === '%' ? '%' : '') : x;
+let saving = false;
+async function save(closed) {
+  const { f, u, sl, v, date, multi } = draft, w = who(); if (saving) return;
+  if (!w) { toast(T('Choose who is checking first, at the top.', 'اختر اسم الفاحص أولاً من الأعلى.'), 1); $('#who').focus(); return; }
+  if (Store.canWrite === false) return toast(T('This account can only view.', 'هذا الحساب للعرض فقط.'), 1);
+  const j = closed ? { miss: [], bad: [], nums: {} } : judge(f, u, sl, v), m = closed ? [] : missing(f, j);
+  if (m.length) { const i = m[0]; $(`.it[data-i="${CSS.escape(i)}"]`)?.scrollIntoView({ block: 'center' }); $$('.it').forEach(e => e.classList.toggle('un', m.includes(e.dataset.i))); toast(`${m.length} ${T('items still need an answer', 'بنود تحتاج إجابة')}`, 1); return; }
+  if (j.bad.length && !draft.act.trim()) { $('#act').focus(); toast(T('Write what was done about the problem.', 'اكتب الإجراء المتخذ للمشكلة.'), 1); return; }
+  const vals = {}; if (!closed) slotF(f, sl).forEach(i => { const x = i.k === 'n' ? j.nums[i.id] : i.k === 'calc' ? i.calc(j.nums) : typeof v[i.id] === 'string' ? v[i.id].trim() : v[i.id]; if (x != null && x !== '') vals[i.id] = x; });
+  const now = new Date().toISOString(), old = draft.ex, d0 = old?.date || date, key = old?.key || (multi ? `${sl.id}_${Date.now().toString(36)}` : sl.id);
+  const e = { v: vals, by: w.name, id: w.no || '', at: now, note: draft.note.trim(), act: j.bad.length ? draft.act.trim() : '', bad: j.bad, closed: !!closed, fix: null };
+  if (old) { const { prev, ...was } = old.e; e.prev = { [was.at.replace(/[.:]/g, '-')]: was }; for (const k in was.v) if (!(k in vals)) e.v[k] = ''; }
+  const iid = `${f.id}~${u.id}~${d0}~${key}`, dk = dkey(); saving = true; $('#save').disabled = true;
+  try {
+    await Store.record(f, u, perOf(f, d0), { days: { [d0]: { [key]: e } } });
+    if (j.bad.length) await Store.issue(iid, { open: true, form: f.id, unit: u.id, uname: u.name, date: d0, key, bad: j.bad, vals: Object.fromEntries(j.bad.map(k => [k, vals[k]])), act: e.act, by: w.name, at: now });
+    else if (Store.iss.has(iid) || (old && isBad(old.e))) await Store.issue(iid, { open: false, fix: { by: w.name, at: now, text: 'Corrected entry' } });
+    ls.del(dk); toast(`${T('Saved', 'تم الحفظ')}: ${u.name}`);
+    const us = units(f), at = us.findIndex(x => x.id === u.id), next = multi ? u : [...us.slice(at + 1), ...us.slice(0, at)].find(x => !slotEntry(f, x, date, sl));
+    draft = null; day = date; next ? openEntry(f, next, sl) : render(); if (!next) toast(T('All places are recorded.', 'تم تسجيل جميع الأماكن.'));
+  } catch (err) { console.warn(err); toast(errText(err), 1); const b = $('#save'); if (b) b.disabled = false; } finally { saving = false; }
+}
+
+/* ---------- Issues ---------- */
+function vIssues() {
+  const xs = [...Store.iss].filter(x => F(x[1].form)).sort((a, b) => b[1].date.localeCompare(a[1].date));
+  $('#view').innerHTML = `<h1>${T('Open issues', 'الملاحظات المفتوحة')}</h1><p class="mu">${T('Every ✗ and every reading outside its limits, until it is closed.', 'كل ✗ وكل قراءة خارج الحدود حتى تُغلق.')}</p>` + (xs.length ? xs.map(([id, x]) => { const f = F(x.form), its = f.slots.flatMap(sl => slotF(f, sl));
+    return `<div class="card" data-id="${esc(id)}"><div class="row"><h2 class="grow">${esc(x.uname)} · ${L(f.l)}</h2><span class="tag">${esc(nice(x.date))}</span></div><p style="margin-top:6px"><b>${x.bad.map(b => { const i = its.find(q => q.id === b); return i ? `${esc(L(i.l))}: ${esc(i.k === 'c' ? L(f.id === 'room' ? WHY[x.vals[b]] || WHY.n : ['Not done or not met', 'لم يتم أو غير مستوفى']) : show(i, x.vals[b]))}` : esc(b); }).join('<br>')}</b></p><p class="mu">${T('Action', 'الإجراء')}: ${esc(x.act)} (${esc(x.by)}, ${esc(stamp(x.at))})</p>
+    <div class="row" style="margin-top:10px"><input class="grow fx" style="flex-basis:220px" aria-label="${T('How it was fixed', 'كيف تم الحل')}" placeholder="${T('How it was fixed', 'كيف تم الحل')}" maxlength="400"><button class="btn p cl">${T('Close issue', 'إغلاق')}</button></div></div>`; }).join('') : `<div class="card"><h2>${T('No open issues', 'لا توجد ملاحظات مفتوحة')}</h2><p class="mu">${T('Problems found during checks appear here.', 'تظهر هنا المشكلات المكتشفة أثناء الفحص.')}</p></div>`);
+  $$('.cl').forEach(b => b.onclick = async () => { const c = b.closest('.card'), id = c.dataset.id, x = Store.iss.get(id), text = $('.fx', c).value.trim(), w = who(); if (!x) return;
+    if (!w) { toast(T('Choose your name first, at the top.', 'اختر اسمك أولاً من الأعلى.'), 1); return $('#who').focus(); } if (!text) { toast(T('Write how it was fixed.', 'اكتب كيف تم الحل.'), 1); return $('.fx', c).focus(); }
+    b.disabled = true; const fix = { by: w.name, at: new Date().toISOString(), text }, f = F(x.form);
+    try { await Store.record(f, { id: x.unit }, perOf(f, x.date), { days: { [x.date]: { [x.key]: { fix } } } }); await Store.issue(id, { open: false, fix }); toast(T('Issue closed.', 'تم الإغلاق.')); document.activeElement?.blur(); render(); } catch (e) { b.disabled = false; toast(errText(e), 1); } });
+}
+
+/* ---------- Monthly sheets ---------- */
+const opts = (xs, v) => xs.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+const daysIn = m => new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
+async function vSheets() {
+  const fs = live(), f = fs.find(x => x.id === sheetSel.f) || fs[0], us = units(f), u = us.find(x => x.id === sheetSel.u) || us[0], m = sheetSel.m || today().slice(0, 7), yearly = !['day', 'event'].includes(f.freq), p = yearly ? m.slice(0, 4) : m;
+  $('#view').innerHTML = `<div class="noprint"><h1>${yearly ? T('Yearly sheet', 'الكشف السنوي') : T('Monthly sheet', 'الكشف الشهري')}</h1><p class="mu">${T('The page to show a CBAHI surveyor, filled from the daily entries.', 'الصفحة التي تُعرض على مقيّم سباهي، من التسجيلات اليومية.')}</p>
+  <div class="fl" style="margin:14px 0"><label>${T('Form', 'النموذج')}<select id="sf">${Object.entries(GROUPS).map(([g, l]) => `<optgroup label="${L(l)}">${opts(fs.filter(x => x.g === g).map(x => [x.id, L(x.l)]), f.id)}</optgroup>`).join('')}</select></label><label>${T('Place', 'المكان')}<select id="su">${opts(us.map(x => [x.id, x.name]), u?.id)}</select></label><label>${T('Month', 'الشهر')}<input type="month" id="sm" value="${m}" max="${today().slice(0, 7)}"></label></div>
+  <div class="row"><button class="btn p" id="pdf">${T('Save as PDF', 'حفظ PDF')}</button><button class="btn" id="csv">${T('Save for Excel', 'حفظ لإكسل')}</button>${Store.mode === 'local' ? `<button class="btn" id="prt">${T('Print', 'طباعة')}</button>` : ''}</div></div><div class="card scroll" id="sh"><p>${T('Loading…', 'جارٍ التحميل…')}</p></div><div class="card noprint" id="vf"></div>`;
+  const re = () => { ls.set('sheet', sheetSel); document.activeElement.blur(); vSheets(); };
+  $('#sf').onchange = e => { sheetSel = { ...sheetSel, f: e.target.value }; re(); }; $('#su').onchange = e => { sheetSel = { ...sheetSel, u: e.target.value }; re(); }; $('#sm').onchange = e => { if (e.target.value) { sheetSel = { ...sheetSel, m: e.target.value }; re(); } };
+  try { await Store.need(p); } catch (e) { const s = $('#sh'); if (s) s.textContent = T('This period could not be loaded. Check the connection and choose it again.', 'تعذر تحميل هذه الفترة. تحقق من الاتصال واخترها مرة أخرى.'); return; }
+  if (route.v !== 'sheets' || !$('#sh') || !u) return; $('#sh').innerHTML = sheet(f, u, p); verifyBox(f, u, p);
+  $('#pdf').onclick = () => pdf(f, u, p); $('#csv').onclick = () => csv(f, u, p); if ($('#prt')) $('#prt').onclick = () => window.print();
+}
+const cell = (i, e) => { if (!e) return ''; if (e.closed) return '–'; const x = e.v[i.id], b = e.bad?.includes(i.id); return x == null || x === '' ? '' : `<span class="${b ? 'x' : ''}">${esc(i.k === 'c' && x === 'nc' ? 'NC' : i.k === 'c' && x === 'nf' ? 'NF' : show(i, x))}</span>`; };
+const remark = e => [e.closed ? T('Not in use', 'غير مستخدم') : '', e.note, e.act && T('Action: ', 'الإجراء: ') + e.act, e.fix && T('Closed: ', 'أُغلقت: ') + e.fix.text + ' (' + e.fix.by + ')', e.prev && Object.keys(e.prev).length ? T('Corrected', 'مُصحح') : ''].filter(Boolean).join('. ');
+const late = (d, e) => ymd(new Date(e.at)) > add(d, 0);
+function sheet(f, u, p) {
+  const D = doc(f, u, p) || { days: {} }, daily = f.freq === 'day', all = f.slots.flatMap(sl => slotF(f, sl).map(i => [sl, i])); let body = '';
+  const sign = (d, e) => `${esc(e.by)}${e.id ? ' ' + esc(e.id) : ''}<br>${esc(late(d, e) ? stamp(e.at) : time(e.at))}`;
+  if (daily) { const ds = Array.from({ length: daysIn(p) }, (_, i) => `${p}-${pad(i + 1)}`);
+    if (all.length > 9) {
+      body = `<table><thead><tr><th class="l">${T('Items', 'البنود')}</th>${ds.map(d => `<th class="${isOff(d) ? 'off' : ''}">${+d.slice(8)}</th>`).join('')}</tr></thead><tbody>` + f.slots.map(sl => (f.slots.length > 1 ? `<tr><th class="l" colspan="${ds.length + 1}">${L(sl.l)}</th></tr>` : '') + slotF(f, sl).map(i => `<tr><td class="l">${L(i.l)}</td>${ds.map(d => `<td class="${isOff(d) ? 'off' : ''}">${cell(i, D.days[d]?.[sl.id])}</td>`).join('')}</tr>`).join('') + `<tr><th class="l">${T('Checked by', 'الفاحص')}</th>${ds.map(d => { const e = D.days[d]?.[sl.id]; return `<td class="${isOff(d) ? 'off' : ''}">${e ? `<div class="v"><span>${esc(e.by)} ${esc(late(d, e) ? stamp(e.at) : time(e.at))}</span></div>` : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
+      const rm = ds.flatMap(d => f.slots.map(sl => [d, sl, D.days[d]?.[sl.id]])).filter(x => x[2] && remark(x[2])); if (rm.length) body += `<p style="margin-top:8px"><b>${T('Remarks', 'ملاحظات')}</b></p>` + rm.map(([d, sl, e]) => `<div>${+d.slice(8)}${f.slots.length > 1 ? ' ' + L(sl.l) : ''}: ${esc(e.bad?.map(b => { const i = slotF(f, sl).find(q => q.id === b); return i ? L(i.l) : b; }).join(T(', ', '، ')))}${e.bad?.length ? '. ' : ''}${esc(remark(e))}</div>`).join('');
+    } else body = `<table><thead><tr><th rowspan="2">${T('Date', 'التاريخ')}</th>${f.slots.map(sl => `<th colspan="${slotF(f, sl).length + 2}">${L(sl.l)}</th>`).join('')}</tr><tr>${f.slots.map(sl => slotF(f, sl).map(i => `<th>${L(i.l)}${i.k === 'n' ? `<br>(${esc(limText(limit(f, u, i), i.u))})` : ''}</th>`).join('') + `<th>${T('Checked by', 'الفاحص')}</th><th>${T('Remarks', 'ملاحظات')}</th>`).join('')}</tr></thead><tbody>` + ds.map(d => `<tr class="${isOff(d) ? 'off' : ''}"><td>${+d.slice(8)}</td>${f.slots.map(sl => { const e = D.days[d]?.[sl.id]; return slotF(f, sl).map(i => `<td>${cell(i, e)}</td>`).join('') + `<td>${e ? sign(d, e) : ''}</td><td class="l">${e ? esc(remark(e)) : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
+  } else { const xs = Object.keys(D.days).sort().flatMap(d => Object.values(D.days[d]).sort((a, b) => a.at.localeCompare(b.at)).map(e => [d, e])), its = slotF(f, f.slots[0]);
+    body = `<table><thead><tr><th>${T('Date', 'التاريخ')}</th>${its.map(i => `<th>${L(i.l)}</th>`).join('')}<th>${T('Checked by', 'الفاحص')}</th><th>${T('Remarks', 'ملاحظات')}</th></tr></thead><tbody>${xs.length ? xs.map(([d, e]) => `<tr><td>${esc(d)}</td>${its.map(i => `<td>${cell(i, e)}</td>`).join('')}<td>${sign(d, e)}</td><td class="l">${esc(remark(e))}</td></tr>`).join('') : `<tr><td colspan="${its.length + 3}">${T('No entries in this period.', 'لا توجد تسجيلات في هذه الفترة.')}</td></tr>`}</tbody></table>`; }
+  const vf = D.verify;
+  return `<div class="sheet" id="sheet"><header><img src="${LOGO}" alt="Sijam"><div style="flex:1"><h2>${L(f.l)}</h2><b>${esc(u.name)} · ${p.length > 4 ? esc(niceM(p)) : p}</b></div><div>${T('✓ available or done, ✗ missing, NC not clean, NF not working', '✓ متوفر أو تم، ✗ غير متوفر، NC غير نظيف، NF لا يعمل')}<br>${T('N/A not applicable, – not in use, shaded = closed day', 'N/A لا ينطبق، – غير مستخدم، المظلل = يوم إغلاق')}</div></header>${body}
+  <div class="sg"><div>${T('Infection control supervisor', 'مشرف مكافحة العدوى')}: ${vf ? `<b>${esc(vf.by)}</b> · ${esc(new Date(vf.at).toLocaleString(loc(), { dateStyle: 'medium', timeStyle: 'short' }))}${/^data:image\/png;base64,[\w+/=]+$/.test(vf.sig || '') ? `<img src="${vf.sig}" alt="">` : ''}` : '______________________'}</div><div>Sijam CBAHI Checklists v${APP.v}</div></div></div>`;
+}
+function verifyBox(f, u, p) {
+  const box = $('#vf'), vf = doc(f, u, p)?.verify; box.innerHTML = `<h2>${T('Supervisor review', 'مراجعة المشرف')}</h2><p class="mu">${vf ? `${T('Signed by', 'وقّعه')} ${esc(vf.by)}, ${esc(stamp(vf.at))}. ${T('Sign again if entries changed since.', 'وقّع مرة أخرى إذا تغيرت التسجيلات بعد ذلك.')}` : T('The supervisor chooses their name at the top, signs here, then saves.', 'يختار المشرف اسمه من الأعلى ويوقع هنا ثم يحفظ.')}</p><canvas class="pad" width="420" height="130" style="margin:10px 0"></canvas><div class="row"><button class="btn p" id="sv">${T('Save signature', 'حفظ التوقيع')}</button><button class="btn" id="sc">${T('Clear', 'مسح')}</button></div>`;
+  const c = $('canvas', box), g = c.getContext('2d'); let on = 0, ink = 0; g.lineWidth = 2.2; g.lineCap = 'round'; g.strokeStyle = '#13234a';
+  const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.onpointerdown = e => { on = 1; c.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pt(e)); }; c.onpointermove = e => { if (on) { g.lineTo(...pt(e)); g.stroke(); ink = 1; } }; c.onpointerup = c.onpointercancel = () => on = 0;
+  $('#sc').onclick = () => { g.clearRect(0, 0, 420, 130); ink = 0; };
+  $('#sv').onclick = async () => { const w = who(); if (!w) { toast(T('Choose your name first, at the top.', 'اختر اسمك أولاً من الأعلى.'), 1); return $('#who').focus(); } if (!ink) return toast(T('Sign in the box first.', 'وقّع في المربع أولاً.'), 1);
+    try { await Store.record(f, u, p, { verify: { by: w.name, at: new Date().toISOString(), sig: c.toDataURL('image/png') } }); toast(T('Signature saved.', 'تم حفظ التوقيع.')); vSheets(); } catch (e) { toast(errText(e), 1); } };
+}
+async function deliver(filename, data) {
+  if (window.claude?.use) { const d = await claude.use('downloads').catch(() => null); if (!d) return toast(T('Saving files is not available here.', 'حفظ الملفات غير متاح هنا.'), 1); try { await d.save({ filename, data }); } catch { toast(T('The file was not saved.', 'لم يُحفظ الملف.'), 1); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const script = src => new Promise((ok, no) => { if ($(`script[src="${src}"]`)?.dataset.ok) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.ok = 1; ok(); }; s.onerror = no; document.head.append(s); });
+const fname = (f, u, p, x) => `Sijam_${f.l[0]}_${u.name}_${p}.${x}`.replace(/[^\w.\-\u0600-\u06ff]+/g, '-');
+async function pdf(f, u, p) {
+  const b = $('#pdf'); b.disabled = true; b.textContent = T('Preparing…', 'جارٍ التحضير…');
+  try {
+    await script('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); await script('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const c = await html2canvas($('#sheet'), { scale: 2, backgroundColor: '#fff', windowWidth: 1400 }), P = new jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' }), W = 281, H = 194;
+    if (c.height / c.width <= H / W * 1.45) { const k = Math.min(W / c.width, H / c.height); P.addImage(c.toDataURL('image/jpeg', .92), 'JPEG', 8 + (W - c.width * k) / 2, 8, c.width * k, c.height * k); }
+    else { const step = Math.floor(c.width * H / W); for (let y = 0, n = 0; y < c.height; y += step, n++) { const q = document.createElement('canvas'); q.width = c.width; q.height = Math.min(step, c.height - y); q.getContext('2d').drawImage(c, 0, -y); if (n) P.addPage(); P.addImage(q.toDataURL('image/jpeg', .92), 'JPEG', 8, 8, W, q.height * W / c.width); } }
+    await deliver(fname(f, u, p, 'pdf'), P.output('blob'));
+  } catch (e) { console.warn(e); toast(T('The PDF could not be made. Check the connection and try again.', 'تعذر إنشاء PDF. تحقق من الاتصال وحاول مرة أخرى.'), 1); }
+  b.disabled = false; b.textContent = T('Save as PDF', 'حفظ PDF');
+}
+function csv(f, u, p) {
+  const D = doc(f, u, p)?.days || {}, rows = [['Date', 'Time slot', 'Item', 'Value', 'Problem', 'Checked by', 'Staff ID', 'Recorded at', 'Comment', 'Action', 'Closed by', 'How it was fixed']];
+  Object.keys(D).sort().forEach(d => f.slots.forEach(sl => Object.keys(D[d]).filter(k => isKey(k, sl)).forEach(k => { const e = D[d][k]; (e.closed ? [{ id: '', l: ['Not in use'], k: 't' }] : slotF(f, sl)).forEach(i => rows.push([d, sl.l[0], i.l[0], i.k === 'c' ? ({ y: 'Yes', n: 'No', nc: 'Not clean', nf: 'Not working', na: 'N/A' }[e.v[i.id]] || '') : i.k === 's' ? i.opts.find(o => o[0] === e.v[i.id])?.[1] || '' : e.v[i.id] ?? '', e.bad?.includes(i.id) ? 'Yes' : '', e.by, e.id, e.at, e.note, e.act, e.fix?.by || '', e.fix?.text || ''])); })));
+  const q = x => { x = String(x ?? ''); if (/^[=+@\t]|^-(?!\d)/.test(x)) x = "'" + x; return `"${x.replace(/"/g, '""')}"`; };
+  deliver(fname(f, u, p, 'csv'), new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+}
+
+/* ---------- Reports ---------- */
+async function vReports() {
+  const m = sheetSel.rm || today().slice(0, 7), y = m.slice(0, 4), fs = live(), go0 = S().start || '';
+  $('#view').innerHTML = `<div class="row"><div class="grow"><h1>${T('Completion report', 'تقرير الإنجاز')}</h1><p class="mu">${T('Recorded checks against the checks that were due.', 'الفحوص المسجلة مقابل المستحقة.')}</p></div><label class="noprint"><input type="month" id="rm" aria-label="${T('Month', 'الشهر')}" value="${m}" max="${today().slice(0, 7)}"></label></div><div class="card" id="rp"><p>${T('Loading…', 'جارٍ التحميل…')}</p></div>`;
+  $('#rm').onchange = e => { if (e.target.value) { sheetSel = { ...sheetSel, rm: e.target.value }; e.target.blur(); vReports(); } };
+  const a = m + '-01', b = [m + '-' + daysIn(m), today()].sort()[0];
+  try { await Store.need(m); await Store.need(y); await Store.need(add(a, -7).slice(0, 7)); if (add(a, -7).slice(0, 4) !== y) await Store.need(add(a, -7).slice(0, 4)); } catch { $('#rp') && ($('#rp').textContent = T('This month could not be loaded. Check the connection.', 'تعذر تحميل هذا الشهر. تحقق من الاتصال.')); return; }
+  if (route.v !== 'reports' || !$('#rp')) return;
+  const ds = []; for (let d = a; d <= b; d = add(d, 1)) if (d >= go0 && !isOff(d)) ds.push(d);
+  const weeks = [...new Set(ds.map(d => wk(d)[1]))].filter(e => e <= b || e.slice(0, 7) === m), ends = { week: weeks.filter(e => e.slice(0, 7) === m), month: ds.length ? [b] : [], half: ds.length ? [b] : [] };
+  const rows = fs.map(f => { let due = 0, done = 0, bad = 0, fixed = 0; const us = units(f);
+    for (const u of us) { for (const sl of f.slots) { const fr = sl.freq || f.freq; if (fr === 'event') continue; for (const d of fr === 'day' ? ds : ends[fr]) { due++; if (slotEntry(f, u, d, sl)) done++; } }
+      for (const x of entries(f, u, a, b)) if (x.e.bad?.length) { bad++; if (x.e.fix) fixed++; } if (f.freq === 'event') done += entries(f, u, a, b).length; }
+    return { f, due, done, bad, fixed, pc: due ? Math.min(100, Math.floor(done / due * 100)) : null }; });
+  $('#rp').innerHTML = `<table class="tb st"><thead><tr><th>${T('Form', 'النموذج')}</th><th>${T('Completed', 'المكتمل')}</th><th style="width:30%"></th><th>${T('Problems found', 'المشكلات')}</th><th>${T('Closed', 'المغلقة')}</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${L(r.f.l)}</b></td><td data-l="${T('Completed', 'المكتمل')}">${r.pc == null ? r.done + ' ' + T('entries', 'تسجيل') : `${r.pc}% (${r.done} / ${r.due})`}</td><td>${r.pc == null ? '' : `<div class="bar" style="margin-top:7px"><i style="width:${r.pc}%;${r.pc < 80 ? 'background:#c77d1a' : ''}"></i></div>`}</td><td data-l="${T('Problems found', 'المشكلات')}">${r.bad}</td><td data-l="${T('Closed', 'المغلقة')}">${r.fixed}</td></tr>`).join('')}</tbody></table><p class="mu sm" style="margin-top:12px">${T('Closed days are not counted. A place marked “Not in use today” counts as recorded.', 'لا تُحتسب أيام الإغلاق. المكان المسجل «غير مستخدم اليوم» يُحتسب مسجلاً.')} ${go0 ? T('Counting starts ', 'يبدأ الاحتساب ') + esc(nice(go0)) + '.' : ''}</p>`;
+}
+
+/* ---------- CBAHI coverage ---------- */
+function vCover() {
+  $('#view').innerHTML = `<h1>${T('CBAHI coverage', 'تغطية معايير سباهي')}</h1><p style="max-width:75ch;margin-top:8px">${T('CBAHI has a separate manual, National Standards for Dental Centers, which it releases on request. The topics below come from published course outlines of that manual, and the detailed limits and frequencies come from the Ministry of Health dental infection control documents. Once you have the CBAHI manual, check each topic against its standard numbers.', 'لدى سباهي دليل مستقل بعنوان المعايير الوطنية لمراكز الأسنان يُقدَّم عند الطلب. المواضيع أدناه من مخططات دورات منشورة عن هذا الدليل، أما الحدود والتكرار فمن وثائق وزارة الصحة لمكافحة العدوى في الأسنان. عند حصولكم على الدليل طابقوا كل موضوع مع رقم المعيار.')}</p>` +
+    COVER.map(([g, xs]) => `<div class="card"><h2>${L(g)}</h2><table class="tb st" style="margin-top:6px"><tbody>${xs.map(([t0, ids, nt]) => `<tr><td style="width:30%"><b>${L(t0)}</b></td><td style="width:34%">${ids[0] === '*' ? `<span class="tag ok">${T('Whole system', 'النظام كله')}</span>` : ids.length ? ids.map(i => `<a href="#form-${i}">${L(F(i).l)}</a>`).join('<br>') : `<span class="tag">${T('Not in this system', 'خارج هذا النظام')}</span>`}</td><td class="mu">${L(nt)}</td></tr>`).join('')}</tbody></table></div>`).join('') +
+    `<div class="card"><h2>${T('Sources', 'المصادر')}</h2>${Object.values(SRC).map(x => `<p style="margin-top:6px"><a href="${esc(x[1])}">${x[0]}</a></p>`).join('')}<p style="margin-top:6px"><a href="https://ibsacademy.org/course-764-cbahi-national-standards-dental-centers-diploma.html">${T('Course outline of the CBAHI dental centre standards', 'مخطط دورة معايير سباهي لمراكز الأسنان')}</a></p></div>`;
+}
+
+/* ---------- Setup ---------- */
+const nid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function vSetup() {
+  const v = $('#view'), WD = [0, 1, 2, 3, 4, 5, 6], wd = i => dt('2026-11-' + pad(1 + i)).toLocaleDateString(loc(), { weekday: 'long' }), room = F('room'), rs = S().room || {};
+  if (Store.mode === 'db' && !Store.setSeen) { v.innerHTML = `<h1>${T('Setup', 'الإعدادات')}</h1><p>${T('Loading…', 'جارٍ التحميل…')}</p>`; setTimeout(() => route.v === 'setup' && vSetup(), 800); return; }
+  const lim = [['climate', 'c1', 'temp'], ['climate', 'c1', 'hum'], ['climate', 'st', 'temp'], ['climate', 'st', 'hum'], ['cssdenv', 'x', 'temp'], ['cssdenv', 'x', 'hum'], ['cssdenv', 'x', 'press'], ['fridge', 'x', 'temp'], ['load', 'x', 'temp'], ['load', 'x', 'press'], ['load', 'x', 'mins'], ['gas', 'x', 'bar'], ['hand', 'x', 'pct']];
+  const limName = (f, u) => f === 'climate' ? (u === 'c1' ? T('Clinics', 'العيادات') : T('Storage rooms', 'غرف التخزين')) : L(F(f).l);
+  v.innerHTML = `<h1>${T('Setup', 'الإعدادات')}</h1>${Store.canSet === false ? `<p class="mu">${T('Only an editor can change these.', 'يمكن للمحررين فقط التعديل.')}</p>` : ''}
+  <div class="card"><details open><summary>${T('Clinics and working days', 'العيادات وأيام العمل')}</summary><div class="fl"><label>${T('Number of clinics', 'عدد العيادات')}<input id="s-n" inputmode="numeric" value="${S().clinics || 26}"></label><label>${T('Count reports from', 'بدء احتساب التقارير')}<input id="s-start" type="date" value="${esc(S().start || '')}"></label></div><p style="margin:12px 0 6px"><b>${T('Weekly closed days', 'أيام الإغلاق الأسبوعية')}</b></p><div class="seg">${WD.map(i => `<button data-wd="${i}" aria-pressed="${closedDays().includes(i)}">${wd(i)}</button>`).join('')}</div><button class="btn p" id="s1" style="margin-top:14px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Staff names', 'أسماء الموظفين')} (${(S().staff || []).length})</summary><p class="mu">${T('One per line: name, then a comma and the staff ID if there is one.', 'اسم في كل سطر، ثم فاصلة والرقم الوظيفي إن وجد.')}</p><textarea id="s-staff" rows="12" aria-label="${T('Staff names', 'أسماء الموظفين')}">${esc((S().staff || []).map(x => x.name + (x.no ? ', ' + x.no : '')).join('\n'))}</textarea><button class="btn p" id="s2" style="margin-top:10px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Places and equipment', 'الأماكن والأجهزة')}</summary><p class="mu">${T('Name each one the way staff know it. One line for each.', 'سمِّ كل واحد كما يعرفه الموظفون. سطر لكل واحد.')}</p><div id="s-u" class="fl" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))">${Object.entries(UNIT_LISTS).map(([k, x]) => `<fieldset data-k="${k}" style="border:1px solid var(--line);border-radius:8px;margin:0"><legend><b>${L(x[0])}</b></legend><ul class="ed">${listOf(k).map(uRow).join('')}</ul><button class="btn addu" type="button">${T('Add', 'إضافة')}</button></fieldset>`).join('')}</div><button class="btn p" id="s3" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Room readiness items', 'بنود جاهزية العيادة')}</summary><div style="columns:260px">${room.f.map(i => `<label style="font-weight:400;min-height:36px;display:flex;gap:10px;align-items:center;break-inside:avoid"><input type="checkbox" data-h="${i.id}" style="width:22px;min-height:22px;flex:none;margin:0"${(rs.hide || []).includes(i.id) ? '' : ' checked'}>${L(i.l)}</label>`).join('')}</div><p style="margin-top:12px"><b>${T('Your own extra items', 'بنود إضافية')}</b></p><ul class="ed" id="s-x">${(rs.extra || []).map(uRow).join('')}</ul><button class="btn" id="addx">${T('Add item', 'إضافة بند')}</button> <button class="btn p" id="s4">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Limits for readings', 'حدود القراءات')}</summary><p class="mu">${T('A reading outside its limits asks for an action. Leave blank for no limit.', 'القراءة خارج الحدود تتطلب إجراءً. اترك الخانة فارغة لعدم التحديد.')}</p>${lim.map(([f, u, i], n0) => { const it = F(f).f.find(q => q.id === i), [a, b] = limit(F(f), { id: u }, it); return `<div class="it" data-lim="${f}${u === 'st' ? '-store' : ''}.${i}"><span><b>${limName(f, u)}</b><br>${L(it.l)}${it.u ? ` (${it.u})` : ''}</span><span class="row"><input aria-label="${T('Lowest', 'الأدنى')}" placeholder="${T('Lowest', 'الأدنى')}" style="width:92px" class="lo" id="lo${n0}" value="${a ?? ''}"><input aria-label="${T('Highest', 'الأعلى')}" placeholder="${T('Highest', 'الأعلى')}" style="width:92px" class="hi" id="hi${n0}" value="${b ?? ''}"></span></div>`; }).join('')}<button class="btn p" id="s5" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Forms in use', 'النماذج المستخدمة')}</summary><div style="columns:260px">${FORMS.map(f => `<label style="font-weight:400;min-height:36px;display:flex;gap:10px;align-items:center;break-inside:avoid"><input type="checkbox" data-f="${f.id}" style="width:22px;min-height:22px;flex:none;margin:0"${isOn(f) ? ' checked' : ''}>${L(f.l)}</label>`).join('')}</div><button class="btn p" id="s6" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Backup', 'نسخة احتياطية')}</summary><p class="mu">${T('A copy of every record, issue and setting in one file.', 'نسخة من كل السجلات والملاحظات والإعدادات في ملف واحد.')}</p><button class="btn" id="s7" style="margin-top:10px">${T('Save backup file', 'حفظ ملف النسخة')}</button></details></div>`;
+  const bye = root => { root.onclick = e => { if (e.target.closest('.rm')) { const li = e.target.closest('li'); li.remove(); } }; };
+  const read = ul => $$('li', ul).map(li => ({ id: li.dataset.id, name: $('input', li).value.trim() })).filter(x => x.name);
+  const put = async (patch, btn) => { if (Store.canSet === false) return toast(T('Only an editor can change Setup.', 'يمكن للمحررين فقط تغيير الإعدادات.'), 1); btn.disabled = true; try { await Store.settings(patch); toast(T('Setup saved.', 'تم حفظ الإعدادات.')); shell(); } catch (e) { toast(errText(e), 1); } btn.disabled = false; };
+  $$('[data-wd]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  $('#s1').onclick = e => { const k = numOf($('#s-n').value); if (!(Number.isInteger(k) && k > 0 && k <= 200)) return toast(T('Enter the number of clinics.', 'أدخل عدد العيادات.'), 1); put({ clinics: k, start: $('#s-start').value, closed: $$('[data-wd][aria-pressed=true]').map(b => +b.dataset.wd) }, e.target); };
+  $('#s2').onclick = e => { const old = S().staff || []; const seen = new Set(); put({ staff: $('#s-staff').value.split('\n').map(x => x.split(/[,،]/).map(y => y.trim())).filter(x => x[0]).map(([name, no]) => { const o = old.find(q => q.name === name && !seen.has(q.id)); const id = o?.id || nid(); seen.add(id); return { id, name, no: no || '' }; }) }, e.target); };
+  $$('fieldset', v).forEach(fs => { bye($('ul', fs)); $('.addu', fs).onclick = () => { $('ul', fs).insertAdjacentHTML('beforeend', uRow({ id: nid(), name: '' })); $('li:last-child input', fs).focus(); }; });
+  $('#s3').onclick = e => { const o = {}; let empty = 0; $$('fieldset', v).forEach(fs => { o[fs.dataset.k] = read($('ul', fs)); }); put({ units: o }, e.target); };
+  bye($('#s-x')); $('#addx').onclick = () => { $('#s-x').insertAdjacentHTML('beforeend', uRow({ id: nid(), name: '' })); $('#s-x li:last-child input').focus(); };
+  $('#s4').onclick = e => put({ room: { hide: $$('[data-h]').filter(x => !x.checked).map(x => x.dataset.h), extra: read($('#s-x')) } }, e.target);
+  $('#s5').onclick = e => { const o = {}; for (const r of $$('[data-lim]')) { const a = numOf($('.lo', r).value), b = numOf($('.hi', r).value); if (Number.isNaN(a) || Number.isNaN(b) || (a != null && b != null && a > b)) { $('.lo', r).focus(); return toast(T('Check this limit.', 'تحقق من هذا الحد.'), 1); } o[r.dataset.lim] = { min: a, max: b }; } put({ limits: o }, e.target); };
+  $('#s6').onclick = e => put({ off: $$('[data-f]').filter(x => !x.checked).map(x => x.dataset.f) }, e.target);
+  $('#s7').onclick = async e => { const b = e.target; b.disabled = true; try { let r = Object.fromEntries(Store.rec), i = Object.fromEntries(Store.iss), part = 0;
+    if (Store.mode === 'db') { const y0 = +(S().start || today()).slice(0, 4) - 1, ps = []; for (let y = y0; y <= +today().slice(0, 4); y++) { ps.push(String(y)); for (let m = 1; m <= 12; m++) ps.push(`${y}-${pad(m)}`); } for (const p of ps.filter(p => p <= today())) await Store.need(p); r = Object.fromEntries(Store.rec); const s = await Store.db.collection('issues').get(); i = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); }
+    await deliver(`Sijam-CBAHI-backup_${today()}.json`, new Blob([JSON.stringify({ app: APP, saved: new Date().toISOString(), settings: S(), records: r, issues: i })], { type: 'application/json' })); } catch (x) { toast(errText(x), 1); } b.disabled = false; };
+}
+const uRow = x => `<li data-id="${esc(x.id)}"><input aria-label="${T('Name', 'الاسم')}" maxlength="80" value="${esc(x.name)}"><button class="btn rm" type="button" aria-label="${T('Remove', 'حذف')}">✕</button></li>`;
+
+/* ---------- Start ---------- */
+$('#lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; ls.set('lang', lang); $('#who').blur(); render(); };
+$('#menu').onclick = () => document.body.classList.toggle('nav'); $('#scrim').onclick = () => document.body.classList.remove('nav');
+$('#day').onchange = async e => { const d = e.target.value; if (!d || d > today()) { e.target.value = day; return; } day = d; draft = null; e.target.blur(); try { for (const p of livePeriods(d)) await Store.need(p); } catch (x) { toast(errText(x), 1); } render(); };
+$('#who').onchange = e => { const id = e.target.value, st = (S().staff || []).find(x => x.id === id);
+  if (id === '+') { $('#other').hidden = false; $('#oname').focus(); return; } ls.set('who', st ? { id: st.id, name: st.name, no: st.no } : null); e.target.blur(); shell(); };
+$('#other').onsubmit = e => { e.preventDefault(); const x = $('#oname').value.trim(); if (x) { ls.set('who', { id: 'o-' + x, name: x, no: '' }); $('#oname').value = ''; } $('#other').hidden = true; document.activeElement.blur(); shell(); };
+addEventListener('hashchange', go);
+setInterval(() => { if (Store.mode === 'db' && Store.day !== today()) { const was = Store.day; Store.watch(); if (day === was && !draft) day = today(); render(1); } }, 60000);
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ day, open: draft && { f: draft.f.id, u: draft.u.id, s: draft.sl.id } }));
+const boot = d => { if (d?.day && d.day <= today()) day = d.day; go(); if (d?.open && route.f?.id === d.open.f) { const u = units(route.f).find(x => x.id === d.open.u); if (u) openEntry(route.f, u, route.f.slots.find(s => s.id === d.open.s)); } Store.start(); };
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+
+}
+</script>
+</body></html>
