@@ -8,7 +8,7 @@ Last updated: 21 Dec 2026
 |---|---|---|---|
 | Sijam Duty Scheduler | Bilingual (EN/AR) daily duty scheduler for Sijam 1: auto-generates doctor, assistant and room assignments, one-page A4 duty sheet, leave / day off / sick leave tracking, assistant shift and timeslot reports. Data lives in an embedded seed block rewritten by "Export updated portal". | v1.0.0 (UAT), updated 21 Dec 2026 | https://claude.ai/artifact/JJTwamRqVKxYzpa4qsp57c |
 | Sijam E-Forms | Bilingual clinic consent forms with e-signature; doctors and nurses pick lists edited in-app and saved via "Export updated portal". | Last updated 7 Nov 2026 | https://claude.ai/artifact/8FJzWbfsi1nqBQ9X5SbmXW |
-| Sijam CBAHI Checklists | Bilingual CBAHI compliance checklists for clinics 1 to 26: room readiness, humidity and temperature, water lines, plus 22 more forms, monthly sheets (PDF, Excel), open issues and completion reports. Shared records live in the artifact database. | v1.0.0 (UAT), 21 Dec 2026 | https://claude.ai/artifact/Mad4pj8Mr755cVeaVA6ZQ4 |
+| Sijam CBAHI Checklists | Bilingual CBAHI compliance checklists for clinics 1 to 26: room readiness, humidity and temperature, water lines, plus 22 more forms, monthly sheets (PDF, Excel), open issues and completion reports. Shared records live in the artifact database. | v1.1.0 (UAT), 21 Dec 2026 | https://claude.ai/artifact/Mad4pj8Mr755cVeaVA6ZQ4 |
 
 All are filed in the **Sijam** folder on the Artifacts page:
 https://claude.ai/artifacts?folder=361cbbcf-d6db-4f30-8a7e-1a8bcb1d018f
