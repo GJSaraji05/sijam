@@ -15,7 +15,10 @@ https://claude.ai/artifacts?folder=361cbbcf-d6db-4f30-8a7e-1a8bcb1d018f
 They are also listed under "Other systems & clients" in My portals hub:
 https://claude.ai/artifact/7Db6JuVpb9L21irQVGzaUE
 
+## Source code
+
+This repo (private): `duty-scheduler/index.html` and `e-forms/index.html`, exported from the live artifacts on 21 Dec 2026. The live artifact is still the running version; re-export here after each release.
+
 ## Not found / not reachable
 - Google Drive: no files mention Sijam.
-- GitHub: no repositories connected.
 - Past claude.ai chats: cannot be read or moved from a project thread. Paste or upload anything important into this project.
