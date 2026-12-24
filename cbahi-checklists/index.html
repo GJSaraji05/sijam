@@ -111,6 +111,7 @@ details summary::before{content:'+';font-size:20px;color:var(--pink);width:16px}
 /* =====================================================================
    FORM DEFINITIONS. Text is [English, Arabic].
    c = check (available / missing / not applicable), n = number, t = text, s = choice
+   n options: neg = may be negative, strict = the limit itself is out of range, lim = own key for this limit in Setup
    Item ids are stored in saved records: never rename an id, only its text.
    ===================================================================== */
 const c = (id, en, ar) => ({ id, k: 'c', l: [en, ar] });
@@ -123,6 +124,7 @@ const SRC = {
   G: ['MOH GDIPC, Dental Infection Prevention Control standards', 'https://jed-s3.bluvalt.com/psj1-ifn-s3-ifn01/files/Aug2024/Optimizing%20Dental%20Infection%20Control%20Standards%20(OptiDent)/Guidelines/DENTAL%20INFECTION%20PREVENTION%20CONTROL.pdf'],
   A: ['MOH GDIPC, Dental Infection Control Audit guideline, version 2, March 2024', 'https://jed-s3.bluvalt.com/psj1-ifn-s3-ifn01/files/Sep2024/Link/Dental%20Infection%20Control%20Audit%20Guideline%202024.pdf'],
   M: ['MOH Manual of Infection Prevention and Control in Dental Settings, 2nd edition, 2018', 'https://www.moh.gov.sa/Ministry/MediaCenter/Publications/Documents/2018-11-22-005.pdf'],
+  B: ['CBAHI National Standards for Ambulatory Care Centers, 2019 (copy on a third-party website)', 'https://wikigulf.com/wp-content/uploads/2023/05/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D8%B3%D8%A8%D8%A7%D9%87%D9%8A-%D9%84%D9%84%D9%85%D8%AC%D9%85%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9-pdf.pdf'],
   C: ['CBAHI standards list (National Standards for Dental Centers)', 'https://portal.cbahi.gov.sa/english/cbahi-standards'],
 };
 
@@ -155,9 +157,9 @@ const FORMS = [
 { id: 'water', g: 'clinic', units: 'clinics', freq: 'day', own: 1,
   l: ['Water line disinfection', 'تطهير خطوط المياه'],
   d: ['Beginning of the day, end of the day and end of the week.', 'بداية اليوم ونهايته ونهاية الأسبوع.'],
-  basis: ['Sijam “Water Line Disinfection Checklist”. MOH dental standards 11:01 and 11:05 and policy DN-14: flush 2 minutes in the morning and 20–30 seconds after each patient, purge with air at the end of the day, and disinfect as the unit manufacturer directs.', 'نموذج سجام لتطهير خطوط المياه. معايير وزارة الصحة 11:01 و11:05 وسياسة DN-14: شطف دقيقتين صباحاً و20–30 ثانية بعد كل مريض، وتفريغ الخطوط بالهواء نهاية اليوم، والتطهير حسب تعليمات الشركة المصنعة.'], src: ['G','M'],
+  basis: ['Sijam “Water Line Disinfection Checklist”. MOH dental standards 11:01 and 11:05 and policy DN-14: remove the handpieces, flush 2 minutes in the morning (longer after a weekend) and 20–30 seconds after each patient, purge with air at the end of the day, and disinfect as the unit manufacturer directs.', 'نموذج سجام لتطهير خطوط المياه. معايير وزارة الصحة 11:01 و11:05 وسياسة DN-14: إزالة القبضات ثم شطف دقيقتين صباحاً (ومدة أطول بعد عطلة نهاية الأسبوع) و20–30 ثانية بعد كل مريض، وتفريغ الخطوط بالهواء نهاية اليوم، والتطهير حسب تعليمات الشركة المصنعة.'], src: ['G','M'],
   slots: [
-    { id: 'start', l: ['Beginning of the day', 'بداية اليوم'], f: [c('flush2','All lines flushed for 2 minutes','شطف جميع الخطوط لمدة دقيقتين')] },
+    { id: 'start', l: ['Beginning of the day', 'بداية اليوم'], f: [c('handoff','Handpieces removed before flushing','إزالة القبضات قبل الشطف'), c('flush2','All lines flushed for 2 minutes, longer after a closed day','شطف جميع الخطوط لمدة دقيقتين، ومدة أطول بعد يوم الإغلاق')] },
     { id: 'end', l: ['End of the day', 'نهاية اليوم'], f: [c('between','Flushed 20–30 seconds after each patient','شطف 20–30 ثانية بعد كل مريض'), c('purge','Lines emptied and purged with air','تفريغ الخطوط وتجفيفها بالهواء')] },
     { id: 'week', freq: 'week', l: ['End of the week', 'نهاية الأسبوع'], f: [c('shock','Water line disinfectant applied as the manufacturer directs','استخدام مطهر خطوط المياه حسب تعليمات الشركة'), t('product','Product used','المنتج المستخدم')] } ] },
 { id: 'suction', g: 'clinic', units: 'clinics', freq: 'day',
@@ -203,10 +205,18 @@ const FORMS = [
   f: [t('lot','Indicator lot number and expiry','رقم تشغيلة المؤشر وانتهاؤه'), t('cycle','Load or cycle number','رقم الحمولة أو الدورة'), s('test','Processed indicator','المؤشر المعالج',[['neg','No growth (pass)','لا نمو (ناجح)'],['pos','Growth (fail)','نمو (غير ناجح)']],['pos']), s('ctrl','Control indicator','مؤشر المقارنة',[['pos','Growth (valid)','نمو (صالح)'],['neg','No growth (invalid test)','لا نمو (اختبار غير صالح)']],['neg'])] },
 { id: 'cssdenv', g: 'cssd', units: 'cssd', freq: 'day',
   l: ['Sterilization room conditions', 'ظروف غرفة التعقيم'],
-  d: ['Temperature, humidity and pressure, daily.', 'الحرارة والرطوبة والضغط يومياً.'],
-  basis: ['MOH dental standard 16:24: temperature, humidity and pressure recorded daily. Keep for one year. The standard text we could read gives no range, so set your limits in Setup.', 'معيار وزارة الصحة 16:24: تسجيل الحرارة والرطوبة والضغط يومياً وحفظها سنة. لا يذكر النص المتاح حدوداً، لذا حدّدها من الإعدادات.'], src: ['G'],
-  slots: [{ id: 'd', l: ['Daily reading', 'القراءة اليومية'] }],
-  f: [n('temp','Temperature','الحرارة','°C'), n('hum','Humidity','الرطوبة','%'), n('press','Room pressure','ضغط الغرفة','Pa',undefined,undefined,{neg:1}), c('flow','Work flows one way, from dirty to clean','سير العمل باتجاه واحد من المتسخ إلى النظيف')] },
+  d: ['Temperature, humidity and pressure in each area, daily.', 'الحرارة والرطوبة والضغط في كل منطقة يومياً.'],
+  basis: ['MOH audit guideline 18:06 to 18:08 and 18:45: dirty area 16–18 °C with negative pressure; clean area and sterile storage 20–23 °C with positive pressure; humidity 30–60% in all three. Recorded daily and kept for one year.', 'دليل التدقيق لوزارة الصحة 18:06 إلى 18:08 و18:45: المنطقة المتسخة 16–18 °م بضغط سالب، والمنطقة النظيفة ومخزن المواد المعقمة 20–23 °م بضغط موجب، والرطوبة 30–60% في الثلاث. تُسجل يومياً وتُحفظ سنة.'], src: ['A'],
+  slots: [
+    { id: 'dirty', l: ['Dirty area', 'المنطقة المتسخة'], f: [n('temp','Temperature','الحرارة','°C',16,18,{lim:'dirty.temp'}), n('hum','Humidity','الرطوبة','%',30,60,{lim:'dirty.hum'}), n('press','Room pressure','ضغط الغرفة','Pa',undefined,0,{neg:1,strict:1,lim:'dirty.press'}), c('flow','Work flows one way, from dirty to clean','سير العمل باتجاه واحد من المتسخ إلى النظيف')] },
+    { id: 'clean', l: ['Clean area', 'المنطقة النظيفة'], f: [n('temp','Temperature','الحرارة','°C',20,23,{lim:'clean.temp'}), n('hum','Humidity','الرطوبة','%',30,60,{lim:'clean.hum'}), n('press','Room pressure','ضغط الغرفة','Pa',0,undefined,{neg:1,strict:1,lim:'clean.press'})] },
+    { id: 'sterile', l: ['Sterile storage', 'مخزن المواد المعقمة'], f: [n('temp','Temperature','الحرارة','°C',20,23,{lim:'sterile.temp'}), n('hum','Humidity','الرطوبة','%',30,60,{lim:'sterile.hum'}), n('press','Room pressure','ضغط الغرفة','Pa',0,undefined,{neg:1,strict:1,lim:'sterile.press'})] } ] },
+{ id: 'handover', g: 'cssd', units: 'cssd', freq: 'event', per: ['Each handover', 'كل تسليم'], many: ['handovers', 'عمليات تسليم'],
+  l: ['Instrument receiving and dispatch', 'استلام وتسليم الأدوات'],
+  d: ['One entry each time instruments arrive or leave.', 'تسجيل عند كل استلام أو تسليم للأدوات.'],
+  basis: ['MOH audit guideline 18:44: a receiving and dispatching log with sender and receiver ID, department, sets and packages, quantities, date and time.', 'دليل التدقيق لوزارة الصحة 18:44: سجل استلام وتسليم يتضمن هوية المرسل والمستلم والقسم والأطقم والعبوات والكميات والتاريخ والوقت.'], src: ['A'],
+  slots: [{ id: 'd', l: ['Handover', 'التسليم'] }],
+  f: [s('dir','Direction','الاتجاه',[['in','Received dirty','استلام أدوات متسخة'],['out','Sent out sterile','تسليم أدوات معقمة']]), t('dept','Clinic or department','العيادة أو القسم',{req:1}), t('sets','Sets and packages','الأطقم والعبوات',{req:1}), n('qty','Quantity','الكمية','',1), t('from','Sent by: name and ID','المرسل: الاسم والرقم',{req:1}), t('to','Received by: name and ID','المستلم: الاسم والرقم',{req:1})] },
 { id: 'ultra', g: 'cssd', units: 'washers', freq: 'week',
   l: ['Ultrasonic and washer test', 'اختبار الجهاز فوق الصوتي والغسالة'],
   d: ['Cleaning efficiency test for each machine.', 'اختبار كفاءة التنظيف لكل جهاز.'],
@@ -222,10 +232,10 @@ const FORMS = [
 
 /* ---------- Medication and emergency ---------- */
 { id: 'cart', g: 'emerg', units: 'carts', freq: 'day',
-  l: ['Emergency cart daily check', 'الفحص اليومي لعربة الطوارئ'],
-  d: ['Cart sealed and equipment ready.', 'العربة مقفلة والأجهزة جاهزة.'],
-  basis: ['CBAHI dental centre topics: CPR and medication management. The item list is common practice, so match it to your own cart contents list.', 'مواضيع معايير سباهي لمراكز الأسنان: الإنعاش القلبي الرئوي وإدارة الأدوية. القائمة من الممارسات الشائعة، فطابقها مع محتويات عربتكم.'], src: ['C'],
-  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  l: ['Emergency cart shift check', 'فحص عربة الطوارئ لكل وردية'],
+  d: ['Cart sealed and equipment ready, every shift.', 'العربة مقفلة والأجهزة جاهزة، كل وردية.'],
+  basis: ['CBAHI ambulatory manual PC.12.3: the crash cart is checked every shift by qualified staff. Two shifts is our setting. The item list is common practice, so match it to your own cart contents list.', 'دليل سباهي للرعاية المتنقلة PC.12.3: تُفحص عربة الطوارئ كل وردية من موظف مؤهل. اعتماد ورديتين اختيارنا. القائمة من الممارسات الشائعة، فطابقها مع محتويات عربتكم.'], src: ['B'],
+  slots: [{ id: 'am', l: ['Morning shift', 'الوردية الصباحية'] }, { id: 'pm', l: ['Evening shift', 'الوردية المسائية'] }],
   f: [c('seal','Seal intact','القفل سليم'), t('sealno','Seal number','رقم القفل'), c('aed','AED or defibrillator passes self-test, pads in date','جهاز الصدمات يجتاز الفحص الذاتي واللاصقات صالحة'), c('o2','Oxygen cylinder full, with regulator and mask','أسطوانة أكسجين ممتلئة مع المنظم والقناع'), c('bvm','Bag-valve mask, adult and child','كيس التنفس اليدوي للبالغين والأطفال'), c('suction','Portable suction works','جهاز الشفط المحمول يعمل'), c('clear','Cart easy to reach, nothing blocking it','العربة سهلة الوصول ولا يعيقها شيء')] },
 { id: 'cartfull', g: 'emerg', units: 'carts', freq: 'month',
   l: ['Emergency cart contents', 'محتويات عربة الطوارئ'],
@@ -235,9 +245,10 @@ const FORMS = [
   f: [c('drugs','Emergency medicines complete against the list','أدوية الطوارئ مكتملة حسب القائمة'), c('exp','All medicines and supplies in date','جميع الأدوية والمستلزمات صالحة'), t('next','Next item to expire, and date','أول صنف سينتهي وتاريخه'), c('airway','Airway devices, all sizes','أدوات مجرى الهواء بجميع المقاسات'), c('iv','IV and injection supplies','مستلزمات الحقن والمحاليل'), c('bp','Blood pressure, pulse oximeter and glucose meter work','أجهزة الضغط والأكسجين والسكر تعمل'), t('newseal','New seal number','رقم القفل الجديد')] },
 { id: 'fridge', g: 'emerg', units: 'fridges', freq: 'day',
   l: ['Medication fridge temperature', 'حرارة ثلاجة الأدوية'],
-  d: ['Twice a day, 2–8 °C.', 'مرتين يومياً، 2–8 °م.'],
-  basis: ['CBAHI dental centre topic: medication management. 2–8 °C is the usual label range for refrigerated medicines; check your product labels.', 'موضوع معايير سباهي: إدارة الأدوية. 2–8 °م هو المدى المعتاد للأدوية المبردة، وتحقق من ملصق المنتج.'], src: ['C'],
-  slots: [{ id: 'am', l: ['9:00 AM', '9:00 ص'] }, { id: 'pm', l: ['9:00 PM', '9:00 م'] }],
+  d: ['Twice a day, 2–8 °C, and backup power weekly.', 'مرتين يومياً، 2–8 °م، والطاقة الاحتياطية أسبوعياً.'],
+  basis: ['CBAHI ambulatory manual MM.3.3: medication fridges are on a backup power source and a temperature log is kept. 2–8 °C is the usual label range, so check your product labels. The weekly backup check is our setting.', 'دليل سباهي للرعاية المتنقلة MM.3.3: ثلاجات الأدوية موصولة بمصدر طاقة بديل مع سجل للحرارة. 2–8 °م هو المدى المعتاد، وتحقق من ملصق المنتج. فحص الطاقة الأسبوعي اختيارنا.'], src: ['B'],
+  slots: [{ id: 'am', l: ['9:00 AM', '9:00 ص'] }, { id: 'pm', l: ['9:00 PM', '9:00 م'] },
+    { id: 'week', freq: 'week', l: ['Weekly check', 'الفحص الأسبوعي'], f: [c('power','Fridge connected to backup power','الثلاجة موصولة بالطاقة الاحتياطية')] }],
   f: [n('temp','Fridge temperature','حرارة الثلاجة','°C',2,8,{neg:1})] },
 { id: 'meds', g: 'emerg', units: 'medareas', freq: 'month',
   l: ['Medication storage and expiry', 'تخزين الأدوية وصلاحيتها'],
@@ -253,6 +264,12 @@ const FORMS = [
   basis: ['MOH dental standards 12:01 to 12:04 and 2018 manual: colour-coded bags, sharps boxes at point of use and closed at three quarters full, bags labelled with clinic, date and time.', 'معايير وزارة الصحة 12:01 إلى 12:04 ودليل 2018: أكياس بألوان محددة، وحاويات حادة عند نقطة الاستخدام تُغلق عند امتلاء ثلاثة أرباعها، وملصق بالعيادة والتاريخ والوقت.'], src: ['G','M'],
   slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
   f: [c('seg','Yellow and black waste separated correctly','فصل النفايات الصفراء والسوداء بشكل صحيح'), c('box','Sharps boxes no more than three quarters full','حاويات الأدوات الحادة لا تتجاوز ثلاثة أرباع السعة'), c('tag','Bags closed and labelled: clinic, date, time','الأكياس مغلقة وعليها العيادة والتاريخ والوقت'), c('store','Waste store locked and clean','مخزن النفايات مقفل ونظيف'), c('pick','Waste collected by the contractor','استلام المقاول للنفايات'), n('kg','Medical waste collected','كمية النفايات الطبية','kg')] },
+{ id: 'wtemp', g: 'ipc', units: 'wasterooms', freq: 'day',
+  l: ['Medical waste room', 'غرفة النفايات الطبية'],
+  d: ['Temperature below 18 °C, and room condition, daily.', 'الحرارة أقل من 18 °م وحالة الغرفة يومياً.'],
+  basis: ['MOH audit guideline 13:08: the waste storage room is ventilated, below 18 °C with a temperature log, secured and marked with the biohazard sign. Daily is our setting.', 'دليل التدقيق لوزارة الصحة 13:08: غرفة تخزين النفايات جيدة التهوية وأقل من 18 °م مع سجل للحرارة، ومؤمّنة وعليها علامة الخطر الحيوي. التكرار اليومي اختيارنا.'], src: ['A'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  f: [n('temp','Room temperature','حرارة الغرفة','°C',undefined,18,{strict:1}), c('lock','Door locked and biohazard sign posted','الباب مقفل وعلامة الخطر الحيوي معلقة'), c('clean','Room clean, sink supplied with soap and towels','الغرفة نظيفة والمغسلة مزودة بالصابون والمناديل')] },
 { id: 'house', g: 'ipc', units: 'areas', freq: 'day',
   l: ['Housekeeping and waiting area', 'النظافة ومنطقة الانتظار'],
   d: ['Shared areas, toilets and supplies, daily.', 'المناطق المشتركة ودورات المياه والمستلزمات يومياً.'],
@@ -267,9 +284,10 @@ const FORMS = [
   f: [s('group','Staff group','فئة الموظفين',[['doctor','Doctors','أطباء'],['nurse','Nurses and assistants','تمريض ومساعدون'],['cssd','Sterilization','تعقيم'],['lab','Laboratory','مختبر'],['clean','Housekeeping','نظافة']]), n('opp','Opportunities observed','عدد الفرص الملاحظة','',1), n('done','Hand hygiene performed','مرات تنظيف اليدين','',0), { id:'pct', k:'calc', l:['Compliance','نسبة الالتزام'], u:'%', min:80, calc: v => v.opp > 0 && v.done != null && v.done <= v.opp ? Math.round(v.done / v.opp * 100) : null }, c('supply','Hand rub, soap and towels available, posters in place','المعقم والصابون والمناديل متوفرة والملصقات موجودة')] },
 { id: 'dlab', g: 'ipc', units: 'labs', freq: 'day',
   l: ['Dental laboratory check', 'فحص معمل الأسنان'],
-  d: ['Case disinfection, protection and cleanliness.', 'تطهير الحالات والحماية والنظافة.'],
-  basis: ['CBAHI dental centre topic: dental laboratory. MOH standard 7:02 asks for hand rub in the laboratory and audit item 8:03 checks its protective clothing.', 'موضوع معايير سباهي: معمل الأسنان. يطلب معيار وزارة الصحة 7:02 توفير المعقم في المعمل ويفحص البند 8:03 ملابس الحماية.'], src: ['C','G','A'],
-  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] }],
+  d: ['Case disinfection and protection daily, fire and gas safety weekly.', 'تطهير الحالات والحماية يومياً، وسلامة الحريق والغاز أسبوعياً.'],
+  basis: ['CBAHI ambulatory manual DN.5.1 to DN.5.5: fire equipment, flammable gas kept outside, casting hood, safe oxygen storage, fumes and dust removed. The weekly check is our setting. MOH standard 7:02 asks for hand rub in the laboratory and audit item 8:03 checks its protective clothing.', 'دليل سباهي للرعاية المتنقلة DN.5.1 إلى DN.5.5: معدات الحريق، وتخزين الغاز القابل للاشتعال خارج المعمل، وشفاط منطقة الصب، وتخزين الأكسجين بأمان، وإزالة الأبخرة والغبار. الفحص الأسبوعي اختيارنا. يطلب معيار وزارة الصحة 7:02 توفير المعقم في المعمل ويفحص البند 8:03 ملابس الحماية.'], src: ['B','G','A'],
+  slots: [{ id: 'd', l: ['Daily check', 'الفحص اليومي'] },
+    { id: 'week', freq: 'week', l: ['Weekly safety check', 'فحص السلامة الأسبوعي'], f: [c('fire','Smoke detector and fire extinguisher in place and working','كاشف الدخان وطفاية الحريق موجودان ويعملان'), c('butane','Butane and flammable gas stored safely outside the laboratory','تخزين البيوتان والغازات القابلة للاشتعال بأمان خارج المعمل'), c('hood','Exhaust hood in the casting area works','شفاط منطقة الصب يعمل'), c('oxy','Oxygen cylinders stored safely','أسطوانات الأكسجين مخزنة بأمان'), c('dust','Fumes and dust extraction works','نظام شفط الأبخرة والغبار يعمل')] }],
   f: [c('in','Impressions disinfected on arrival','تطهير الطبعات عند الاستلام'), c('out','Finished cases disinfected before delivery','تطهير الحالات قبل التسليم'), c('id','Every case labelled with patient ID','كل حالة عليها هوية المريض'), c('ppe','Gowns, gloves, masks and eye protection used','استخدام المريول والقفازات والكمامات وواقي العين'), c('bench','Benches and pumice pan cleaned','تنظيف الطاولات وحوض الخفاف'), c('hand','Hand rub available','المعقم متوفر')] },
 
 /* ---------- Facility safety ---------- */
@@ -304,11 +322,42 @@ const FORMS = [
   slots: [{ id: 'd', l: ['Monthly check', 'الفحص الشهري'] }],
   f: [c('apron','Lead aprons and thyroid collars undamaged, hung properly','المراييل وواقيات الغدة سليمة ومعلقة بشكل صحيح'), c('badge','Staff wear dosimeter badges, readings on file','الموظفون يرتدون مقاييس الجرعة والقراءات محفوظة'), c('sign','Radiation and pregnancy signs posted','لوحات الإشعاع والحمل معلقة'), c('lic','Licence and calibration in date','الترخيص والمعايرة ساريان'), c('door','Warning light and door work','ضوء التحذير والباب يعملان'), c('sensor','Sensors covered and disinfected between patients','تغطية وتطهير الحساسات بين المرضى')] },
 ];
+/* Closest published numbers: [CBAHI ambulatory manual 2019, MOH audit guideline 2024]. The matching is ours, not a CBAHI ruling. */
+const STD = {
+  room: ['FMS.6, IPC.6.2, IPC.13.1', '7:02, 7:04, 13:01'],
+  climate: ['', '16:02'],
+  water: ['IPC.10.3', '12:01, 12:05'],
+  suction: ['IPC.10.3', '11:10'],
+  surface: ['DN.4.4, IPC.10.3', '11:01, 11:02'],
+  lab500: ['', '12:02, 12:03'],
+  steril: ['IPC.7.5, IPC.7.6', '18:41, 18:43'],
+  load: ['IPC.7.6, IPC.7.7, IPC.7.8', '18:21, 18:22, 18:40, 18:43'],
+  spore: ['IPC.7.8', '18:42'],
+  cssdenv: ['IPC.7.2', '18:05–18:08, 18:45'],
+  handover: ['', '18:44'],
+  ultra: ['IPC.7.5', '18:17, 18:39'],
+  store: ['IPC.7', '16:01–16:06, 18:24, 18:25'],
+  cart: ['PC.12.2, PC.12.3', ''],
+  cartfull: ['PC.12.2, MM.5.2', ''],
+  fridge: ['MM.3.1, MM.3.3, MM.3.4', ''],
+  meds: ['MM.3.2, MM.4.2, MM.5.2, MM.5.4, MM.9', ''],
+  waste: ['IPC.11, IPC.13.2, FMS.8.5', '13:01–13:09'],
+  wtemp: ['', '13:08'],
+  house: ['IPC.14.1, IPC.6.2', '9:01–9:04, 11:03–11:09'],
+  hand: ['IPC.6.1', '7:06, 7:07'],
+  dlab: ['DN.5, IPC.9', '15:02, 15:03, 15:09'],
+  gas: ['FMS.9.3, FMS.9.4, FMS.3.3', ''],
+  eye: ['DN.5.6', '18:30'],
+  fire: ['FMS.4.3–FMS.4.6', ''],
+  round: ['FMS.2.1, FMS.2.2, FMS.6.4, FMS.8.1', '11:11, 11:12'],
+  rad: ['RD.2.3, RD.2.5, RD.2.6, RD.3.4', '14:06'],
+};
 const GROUPS = { clinic: ['Clinics', 'العيادات'], cssd: ['Sterilization', 'التعقيم'], emerg: ['Emergency and medication', 'الطوارئ والأدوية'], ipc: ['Infection control', 'مكافحة العدوى'], safety: ['Facility safety', 'سلامة المنشأة'] };
 const UNIT_LISTS = {
   autoclaves: [['Sterilizers', 'المعقمات'], ['Sterilizer 1']], washers: [['Ultrasonic cleaners and washers', 'الأجهزة فوق الصوتية والغسالات'], ['Ultrasonic 1']],
   cssd: [['Sterilization rooms', 'غرف التعقيم'], ['CSSD']], stores: [['Sterile and supply storage rooms', 'مخازن المواد المعقمة والمستلزمات'], ['Sterile storage']],
   carts: [['Emergency carts', 'عربات الطوارئ'], ['Emergency cart 1']], fridges: [['Medication fridges', 'ثلاجات الأدوية'], ['Fridge 1']], medareas: [['Medication storage areas', 'مناطق تخزين الأدوية'], ['Medication store']],
+  wasterooms: [['Medical waste rooms', 'غرف النفايات الطبية'], ['Waste room']],
   areas: [['Shared areas or floors', 'المناطق المشتركة أو الأدوار'], ['Sijam 1']], labs: [['Dental laboratories', 'معامل الأسنان'], ['Dental lab']], gas: [['Compressor and gas rooms', 'غرف الضاغط والغازات'], ['Compressor room']],
   eyewash: [['Eyewash stations', 'محطات غسل العيون'], ['Eyewash 1']], xray: [['X-ray rooms or units', 'غرف أو أجهزة الأشعة'], ['X-ray 1']],
 };
@@ -330,8 +379,8 @@ const COVER = [
     [['Hand hygiene program', 'برنامج نظافة اليدين'], ['hand'], ['', '']],
     [['Personal protective equipment', 'معدات الوقاية الشخصية'], ['dlab'], ['Clinic use is observed during audits; training records are separate.', 'يُلاحظ الاستخدام في العيادات أثناء التدقيق، وسجلات التدريب مستقلة.']],
     [['Water safety', 'سلامة المياه'], ['water', 'lab500'], ['Also keep the water tank cleaning contract.', 'احتفظوا أيضاً بعقد تنظيف خزانات المياه.']],
-    [['Sterilization services', 'خدمات التعقيم'], ['steril', 'load', 'spore', 'cssdenv', 'ultra', 'store'], ['', '']],
-    [['Medical waste', 'النفايات الطبية'], ['waste'], ['Also keep the contractor’s manifests.', 'احتفظوا أيضاً ببيانات تسليم المقاول.']],
+    [['Sterilization services', 'خدمات التعقيم'], ['steril', 'load', 'spore', 'cssdenv', 'handover', 'ultra', 'store'], ['', '']],
+    [['Medical waste', 'النفايات الطبية'], ['waste', 'wtemp'], ['Also keep the contractor’s manifests.', 'احتفظوا أيضاً ببيانات تسليم المقاول.']],
     [['Sharps injuries and employee health', 'إصابات الأدوات الحادة وصحة الموظفين'], [], ['Left out on purpose. These are private health records and belong in a restricted file.', 'مستبعدة عمداً لأنها سجلات صحية خاصة مكانها ملف مقيد الوصول.']] ]],
   [['Facility management and safety', 'إدارة المنشأة والسلامة'], [
     [['Safety program, patients, families and staff', 'برنامج السلامة للمرضى والأسر والموظفين'], ['round', 'climate'], ['', '']],
@@ -414,7 +463,7 @@ const PRINT = () => window.claude?.use ? T('Print or save as PDF', 'طباعة �
    issues/{form}~{unit}~{date}~{slot}  open problems, closed from the Issues page.
    settings/main  staff, places, limits.
    ===================================================================== */
-const APP = { v: '1.1.0', date: '2026-12-21' };
+const APP = { v: '1.2.0', date: '2026-12-24' };
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = x => String(x ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem('sijam-cbahi-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sijam-cbahi-' + k, JSON.stringify(v)); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem('sijam-cbahi-' + k); } catch {} } };
@@ -495,11 +544,12 @@ const clinics = () => Array.from({ length: S().clinics || 26 }, (_, i) => ({ id:
 const units = f => f.units === 'clinics' ? clinics() : f.units === 'climate' ? [...clinics(), ...listOf('stores')] : listOf(f.units);
 const slotF = (f, sl) => { const base = sl.f || f.f; if (f.id !== 'room') return base; const x = S().room || {}; return [...base.filter(i => !(x.hide || []).includes(i.id)), ...(x.extra || []).map(e => ({ id: e.id, k: 'c', l: [e.name, e.name] }))]; };
 const limit = (f, u, i) => { // limits: setting for this kind of place, then the form's own
-  const store = f.id === 'climate' && !/^c\d+$/.test(u.id), key = f.id + (store ? '-store' : '') + '.' + i.id, o = S().limits?.[key];
+  const store = f.id === 'climate' && !/^c\d+$/.test(u.id), key = f.id + (store ? '-store' : '') + '.' + (i.lim || i.id), o = S().limits?.[key];
   const d = store ? (i.id === 'temp' ? [22, 24] : [null, 70]) : [i.min ?? null, i.max ?? null];
   return o ? [o.min, o.max] : d;
 };
-const limText = ([a, b], u = '') => a == null && b == null ? T('no limit set', 'لا يوجد حد') : a == null ? T('up to ', 'حتى ') + b + u : b == null ? T('at least ', 'على الأقل ') + a + u : `${a}–${b}${u}`;
+const outside = (f, u, i, y) => { const [a, b] = limit(f, u, i); return (a != null && (i.strict ? y <= a : y < a)) || (b != null && (i.strict ? y >= b : y > b)); };
+const limText = ([a, b], u = '', strict) => strict && a == null && b != null ? T('below ', 'أقل من ') + b + u : strict && b == null && a != null ? T('above ', 'أعلى من ') + a + u : a == null && b == null ? T('no limit set', 'لا يوجد حد') : a == null ? T('up to ', 'حتى ') + b + u : b == null ? T('at least ', 'على الأقل ') + a + u : `${a}–${b}${u}`;
 
 /* ---------- Periods and status ---------- */
 const perOf = (f, d) => ['day', 'event'].includes(f.freq) ? d.slice(0, 7) : d.slice(0, 4);
@@ -515,7 +565,7 @@ function entries(f, u, a, b) { // [{date,key,e}] sorted, between two dates
 const isKey = (k, sl) => k === sl.id || k.startsWith(sl.id + '_');
 function slotEntry(f, u, d, sl) { const fr = sl.freq || f.freq, [a, b] = range(fr === 'event' ? 'day' : fr, d); return entries(f, u, a, b).filter(x => isKey(x.key, sl)).pop(); }
 const isBad = e => !!(e?.bad?.length && !e.fix);
-const dueText = f => ({ day: f.slots.length > 1 ? T('Daily', 'يومي') + ` · ${f.slots.length}×` : T('Daily', 'يومي'), week: T('Weekly', 'أسبوعي'), month: T('Monthly', 'شهري'), half: T('Every 6 months', 'كل 6 أشهر'), event: T('Each load', 'كل حمولة') }[f.freq]);
+const dueText = f => ({ day: T('Daily', 'يومي') + (k => k > 1 ? ` · ${k}×` : '')(f.slots.filter(sl => !sl.freq).length), week: T('Weekly', 'أسبوعي'), month: T('Monthly', 'شهري'), half: T('Every 6 months', 'كل 6 أشهر'), event: L(f.per || ['Each load', 'كل حمولة']) }[f.freq]);
 function unitState(f, u, d) {
   const xs = f.slots.map(sl => slotEntry(f, u, d, sl)), must = f.slots.map((sl, i) => sl.freq !== 'week' || !!xs[i]);
   const done = xs.filter(Boolean).length, need = must.filter(Boolean).length;
@@ -569,11 +619,12 @@ function vForm() {
   if (draft) return vEntry();
   $('#view').innerHTML = `<a href="#today">${T('All forms', 'كل النماذج')}</a><h1 style="margin-top:8px">${L(f.l)}</h1><p class="mu">${esc(nice(day))} · ${dueText(f)}. ${T('Choose a place to record.', 'اختر المكان للتسجيل.')}</p><div class="row" style="margin-top:12px"><button class="btn" id="fp">${us.length > 1 ? T('Print or save all places', 'طباعة أو حفظ كل الأماكن') : PRINT()}</button><button class="btn" id="fv">${T('View the sheet', 'عرض الكشف')}</button></div>
     <div class="units">${us.map(u => { const s = unitState(f, u, day), x = s.xs.find(Boolean);
-      return `<button class="u ${f.freq === 'event' ? '' : s.st}" data-u="${esc(u.id)}"><b>${esc(uName(f, u))}</b><span class="sm">${f.freq === 'event' ? entries(f, u, day, day).length + ' ' + T('loads', 'حمولات') : s.st === 'bad' ? T('Has an issue', 'بها ملاحظة') : s.st === 'ok' ? '✓ ' + esc(s.xs.filter(Boolean).pop().e.by) : s.st === 'part' ? `${s.done} / ${f.slots.length} ${T('done', 'تم')}` : T('Not done', 'لم يتم')}</span></button>`; }).join('')}</div>
-    <div class="card"><h2>${T('Why this form exists', 'سبب وجود هذا النموذج')}</h2><p style="margin-top:6px">${L(f.basis)}</p><p class="sm" style="margin-top:8px">${f.src.map(k => `<a href="${esc(SRC[k][1])}">${SRC[k][0]}</a>`).join('<br>')}</p></div>`;
+      return `<button class="u ${f.freq === 'event' ? '' : s.st}" data-u="${esc(u.id)}"><b>${esc(uName(f, u))}</b><span class="sm">${f.freq === 'event' ? entries(f, u, day, day).length + ' ' + L(f.many || ['loads', 'حمولات']) : s.st === 'bad' ? T('Has an issue', 'بها ملاحظة') : s.st === 'ok' ? '✓ ' + esc(s.xs.filter(Boolean).pop().e.by) : s.st === 'part' ? `${s.done} / ${f.slots.length} ${T('done', 'تم')}` : T('Not done', 'لم يتم')}</span></button>`; }).join('')}</div>
+    <div class="card"><h2>${T('Why this form exists', 'سبب وجود هذا النموذج')}</h2><p style="margin-top:6px">${L(f.basis)}</p>${stdText(f)}<p class="sm" style="margin-top:8px">${f.src.map(k => `<a href="${esc(SRC[k][1])}">${SRC[k][0]}</a>`).join('<br>')}</p></div>`;
   $('#fp').onclick = e => output(f, us, perOf(f, day), e.currentTarget); $('#fv').onclick = () => toSheet(f, us[0]);
   $$('.u').forEach(b => b.onclick = () => { if (Store.mode === 'wait') return toast(T('Still connecting. Try again in a moment.', 'جارٍ الاتصال. حاول بعد لحظات.'), 1); openEntry(f, us.find(u => u.id === b.dataset.u)); });
 }
+const stdText = f => { const [a, b] = STD[f.id]; return `<p class="sm" style="margin-top:8px"><b>${T('Closest standard numbers', 'أقرب أرقام المعايير')}:</b> ${[a && T('CBAHI ambulatory manual 2019: ', 'دليل سباهي للرعاية المتنقلة 2019: ') + `<bdi>${a}</bdi>`, b && T('MOH audit guideline 2024: ', 'دليل تدقيق وزارة الصحة 2024: ') + `<bdi>${b}</bdi>`].filter(Boolean).join(' · ')}</p>`; };
 const toSheet = (f, u) => { sheetSel = { ...sheetSel, f: f.id, u: u.id, m: day.slice(0, 7) }; ls.set('sheet', sheetSel); location.hash = 'sheets'; };
 const dkey = () => `draft-${draft.f.id}-${draft.u.id}-${draft.date}-${draft.sl.id}`;
 const keepDraft = () => ls.set(dkey(), { v: draft.v, note: draft.note, act: draft.act });
@@ -594,8 +645,8 @@ function judge(f, u, sl, v) { // which items are missing an answer, and which ar
   for (const i of fs) { const x = v[i.id];
     if (i.k === 'c') { if (!x) miss.push(i.id); else if (['n', 'nc', 'nf'].includes(x)) bad.push(i.id); }
     else if (i.k === 's') { if (!x) miss.push(i.id); else if (i.bad.includes(x)) bad.push(i.id); }
-    else if (i.k === 'n') { const y = nums[i.id]; if (y == null || Number.isNaN(y)) miss.push(i.id); else { const [a, b] = limit(f, u, i); if ((a != null && y < a) || (b != null && y > b)) bad.push(i.id); } }
-    else if (i.k === 'calc') { const y = i.calc(nums); if (y == null) miss.push(i.id); else { const [a, b] = limit(f, u, i); if ((a != null && y < a) || (b != null && y > b)) bad.push(i.id); } }
+    else if (i.k === 'n') { const y = nums[i.id]; if (y == null || Number.isNaN(y)) miss.push(i.id); else if (outside(f, u, i, y)) bad.push(i.id); }
+    else if (i.k === 'calc') { const y = i.calc(nums); if (y == null) miss.push(i.id); else if (outside(f, u, i, y)) bad.push(i.id); }
     else if (i.req && !String(x || '').trim()) miss.push(i.id); }
   return { miss, bad, nums };
 }
@@ -625,7 +676,7 @@ function vEntry() {
 }
 function paint(i) {
   const el = $(`.it[data-i="${CSS.escape(i.id)}"]`), { v, f, u } = draft, x = v[i.id]; if (!el) return;
-  const name = L(i.l) + (i.k === 'n' || i.k === 'calc' ? ` <span class="mu sm">${esc(limText(limit(f, u, i), i.u === '%' || i.u === '°C' ? i.u : i.u ? ' ' + i.u : ''))}</span>` : '');
+  const name = L(i.l) + (i.k === 'n' || i.k === 'calc' ? ` <span class="mu sm">${esc(limText(limit(f, u, i), i.u === '%' || i.u === '°C' ? i.u : i.u ? ' ' + i.u : '', i.strict))}</span>` : '');
   const set = y => { v[i.id] = y; keepDraft(); paint(i); probs(); };
   if (i.k === 'c') {
     const b = ['n', 'nc', 'nf'].includes(x);
@@ -679,7 +730,7 @@ async function save(closed) {
 function vIssues() {
   const xs = [...Store.iss].filter(x => F(x[1].form)).sort((a, b) => b[1].date.localeCompare(a[1].date));
   $('#view').innerHTML = `<h1>${T('Open issues', 'الملاحظات المفتوحة')}</h1><p class="mu">${T('Every ✗ and every reading outside its limits, until it is closed.', 'كل ✗ وكل قراءة خارج الحدود حتى تُغلق.')}</p>` + (xs.length ? xs.map(([id, x]) => { const f = F(x.form), its = f.slots.flatMap(sl => slotF(f, sl));
-    return `<div class="card" data-id="${esc(id)}"><div class="row"><h2 class="grow">${esc(x.uname)} · ${L(f.l)}</h2><span class="tag">${esc(nice(x.date))}</span></div><p style="margin-top:6px"><b>${x.bad.map(b => { const i = its.find(q => q.id === b); return i ? `${esc(L(i.l))}: ${esc(i.k === 'c' ? L(f.id === 'room' ? WHY[x.vals[b]] || WHY.n : ['Not done or not met', 'لم يتم أو غير مستوفى']) : show(i, x.vals[b]))}` : esc(b); }).join('<br>')}</b></p><p class="mu">${T('Action', 'الإجراء')}: ${esc(x.act)} (${esc(x.by)}, ${esc(stamp(x.at))})</p>
+    return `<div class="card" data-id="${esc(id)}"><div class="row"><h2 class="grow">${esc(x.uname)} · ${L(f.l)}${f.slots.length > 1 ? ' · ' + L(f.slots.find(sl => isKey(x.key, sl))?.l || '') : ''}</h2><span class="tag">${esc(nice(x.date))}</span></div><p style="margin-top:6px"><b>${x.bad.map(b => { const i = its.find(q => q.id === b); return i ? `${esc(L(i.l))}: ${esc(i.k === 'c' ? L(f.id === 'room' ? WHY[x.vals[b]] || WHY.n : ['Not done or not met', 'لم يتم أو غير مستوفى']) : show(i, x.vals[b]))}` : esc(b); }).join('<br>')}</b></p><p class="mu">${T('Action', 'الإجراء')}: ${esc(x.act)} (${esc(x.by)}, ${esc(stamp(x.at))})</p>
     <div class="row" style="margin-top:10px"><input class="grow fx" style="flex-basis:220px" aria-label="${T('How it was fixed', 'كيف تم الحل')}" placeholder="${T('How it was fixed', 'كيف تم الحل')}" maxlength="400"><button class="btn p cl">${T('Close issue', 'إغلاق')}</button></div></div>`; }).join('') : `<div class="card"><h2>${T('No open issues', 'لا توجد ملاحظات مفتوحة')}</h2><p class="mu">${T('Problems found during checks appear here.', 'تظهر هنا المشكلات المكتشفة أثناء الفحص.')}</p></div>`);
   $$('.cl').forEach(b => b.onclick = async () => { const c = b.closest('.card'), id = c.dataset.id, x = Store.iss.get(id), text = $('.fx', c).value.trim(), w = who(); if (!x) return;
     if (!w) { toast(T('Choose your name first, at the top.', 'اختر اسمك أولاً من الأعلى.'), 1); return $('#who').focus(); } if (!text) { toast(T('Write how it was fixed.', 'اكتب كيف تم الحل.'), 1); return $('.fx', c).focus(); }
@@ -709,9 +760,9 @@ function sheet(f, u, p) {
   const sign = (d, e) => `${esc(e.by)}${e.id ? ' ' + esc(e.id) : ''}<br>${esc(late(d, e) ? stamp(e.at) : time(e.at))}`;
   if (daily) { const ds = Array.from({ length: daysIn(p) }, (_, i) => `${p}-${pad(i + 1)}`);
     if (all.length > 9) {
-      body = `<table><thead><tr><th class="l">${T('Items', 'البنود')}</th>${ds.map(d => `<th class="${isOff(d) ? 'off' : ''}">${+d.slice(8)}</th>`).join('')}</tr></thead><tbody>` + f.slots.map(sl => (f.slots.length > 1 ? `<tr><th class="l" colspan="${ds.length + 1}">${L(sl.l)}</th></tr>` : '') + slotF(f, sl).map(i => `<tr><td class="l">${L(i.l)}</td>${ds.map(d => `<td class="${isOff(d) ? 'off' : ''}">${cell(i, D.days[d]?.[sl.id])}</td>`).join('')}</tr>`).join('') + `<tr><th class="l">${T('Checked by', 'الفاحص')}</th>${ds.map(d => { const e = D.days[d]?.[sl.id]; return `<td class="${isOff(d) ? 'off' : ''}">${e ? `<div class="v"><span>${esc(e.by)} ${esc(late(d, e) ? stamp(e.at) : time(e.at))}</span></div>` : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
+      body = `<table><thead><tr><th class="l">${T('Items', 'البنود')}</th>${ds.map(d => `<th class="${isOff(d) ? 'off' : ''}">${+d.slice(8)}</th>`).join('')}</tr></thead><tbody>` + f.slots.map(sl => (f.slots.length > 1 ? `<tr><th class="l" colspan="${ds.length + 1}">${L(sl.l)}</th></tr>` : '') + slotF(f, sl).map(i => `<tr><td class="l">${L(i.l)}${i.k === 'n' ? ` (${esc(limText(limit(f, u, i), i.u, i.strict))})` : ''}</td>${ds.map(d => `<td class="${isOff(d) ? 'off' : ''}">${cell(i, D.days[d]?.[sl.id])}</td>`).join('')}</tr>`).join('') + `<tr><th class="l">${T('Checked by', 'الفاحص')}</th>${ds.map(d => { const e = D.days[d]?.[sl.id]; return `<td class="${isOff(d) ? 'off' : ''}">${e ? `<div class="v"><span>${esc(e.by)} ${esc(late(d, e) ? stamp(e.at) : time(e.at))}</span></div>` : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
       const rm = ds.flatMap(d => f.slots.map(sl => [d, sl, D.days[d]?.[sl.id]])).filter(x => x[2] && remark(x[2])); if (rm.length) body += `<p style="margin-top:8px"><b>${T('Remarks', 'ملاحظات')}</b></p>` + rm.map(([d, sl, e]) => `<div>${+d.slice(8)}${f.slots.length > 1 ? ' ' + L(sl.l) : ''}: ${esc(e.bad?.map(b => { const i = slotF(f, sl).find(q => q.id === b); return i ? L(i.l) : b; }).join(T(', ', '، ')))}${e.bad?.length ? '. ' : ''}${esc(remark(e))}</div>`).join('');
-    } else body = `<table><thead><tr><th rowspan="2">${T('Date', 'التاريخ')}</th>${f.slots.map(sl => `<th colspan="${slotF(f, sl).length + 2}">${L(sl.l)}</th>`).join('')}</tr><tr>${f.slots.map(sl => slotF(f, sl).map(i => `<th>${L(i.l)}${i.k === 'n' ? `<br>(${esc(limText(limit(f, u, i), i.u))})` : ''}</th>`).join('') + `<th>${T('Checked by', 'الفاحص')}</th><th>${T('Remarks', 'ملاحظات')}</th>`).join('')}</tr></thead><tbody>` + ds.map(d => `<tr class="${isOff(d) ? 'off' : ''}"><td>${+d.slice(8)}</td>${f.slots.map(sl => { const e = D.days[d]?.[sl.id]; return slotF(f, sl).map(i => `<td>${cell(i, e)}</td>`).join('') + `<td>${e ? sign(d, e) : ''}</td><td class="l">${e ? esc(remark(e)) : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
+    } else body = `<table><thead><tr><th rowspan="2">${T('Date', 'التاريخ')}</th>${f.slots.map(sl => `<th colspan="${slotF(f, sl).length + 2}">${L(sl.l)}</th>`).join('')}</tr><tr>${f.slots.map(sl => slotF(f, sl).map(i => `<th>${L(i.l)}${i.k === 'n' ? `<br>(${esc(limText(limit(f, u, i), i.u, i.strict))})` : ''}</th>`).join('') + `<th>${T('Checked by', 'الفاحص')}</th><th>${T('Remarks', 'ملاحظات')}</th>`).join('')}</tr></thead><tbody>` + ds.map(d => `<tr class="${isOff(d) ? 'off' : ''}"><td>${+d.slice(8)}</td>${f.slots.map(sl => { const e = D.days[d]?.[sl.id]; return slotF(f, sl).map(i => `<td>${cell(i, e)}</td>`).join('') + `<td>${e ? sign(d, e) : ''}</td><td class="l">${e ? esc(remark(e)) : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
   } else { const xs = Object.keys(D.days).sort().flatMap(d => Object.values(D.days[d]).sort((a, b) => a.at.localeCompare(b.at)).map(e => [d, e])), its = slotF(f, f.slots[0]);
     body = `<table><thead><tr><th>${T('Date', 'التاريخ')}</th>${its.map(i => `<th>${L(i.l)}</th>`).join('')}<th>${T('Checked by', 'الفاحص')}</th><th>${T('Remarks', 'ملاحظات')}</th></tr></thead><tbody>${xs.length ? xs.map(([d, e]) => `<tr><td>${esc(d)}</td>${its.map(i => `<td>${cell(i, e)}</td>`).join('')}<td>${sign(d, e)}</td><td class="l">${esc(remark(e))}</td></tr>`).join('') : `<tr><td colspan="${its.length + 3}">${T('No entries in this period.', 'لا توجد تسجيلات في هذه الفترة.')}</td></tr>`}</tbody></table>`; }
   const vf = D.verify;
@@ -759,8 +810,8 @@ async function vReports() {
 
 /* ---------- CBAHI coverage ---------- */
 function vCover() {
-  $('#view').innerHTML = `<h1>${T('CBAHI coverage', 'تغطية معايير سباهي')}</h1><p style="max-width:75ch;margin-top:8px">${T('CBAHI has a separate manual, National Standards for Dental Centers, which it releases on request. The topics below come from published course outlines of that manual, and the detailed limits and frequencies come from the Ministry of Health dental infection control documents. Once you have the CBAHI manual, check each topic against its standard numbers.', 'لدى سباهي دليل مستقل بعنوان المعايير الوطنية لمراكز الأسنان يُقدَّم عند الطلب. المواضيع أدناه من مخططات دورات منشورة عن هذا الدليل، أما الحدود والتكرار فمن وثائق وزارة الصحة لمكافحة العدوى في الأسنان. عند حصولكم على الدليل طابقوا كل موضوع مع رقم المعيار.')}</p>` +
-    COVER.map(([g, xs]) => `<div class="card"><h2>${L(g)}</h2><table class="tb st" style="margin-top:6px"><tbody>${xs.map(([t0, ids, nt]) => `<tr><td style="width:30%"><b>${L(t0)}</b></td><td style="width:34%">${ids[0] === '*' ? `<span class="tag ok">${T('Whole system', 'النظام كله')}</span>` : ids.length ? ids.map(i => `<a href="#form-${i}">${L(F(i).l)}</a>`).join('<br>') : `<span class="tag">${T('Not in this system', 'خارج هذا النظام')}</span>`}</td><td class="mu">${L(nt)}</td></tr>`).join('')}</tbody></table></div>`).join('') +
+  $('#view').innerHTML = `<h1>${T('CBAHI coverage', 'تغطية معايير سباهي')}</h1><p style="max-width:75ch;margin-top:8px">${T('CBAHI has a separate manual, National Standards for Dental Centers, which it releases on request. The topics below come from published course outlines of that manual. The numbers come from the CBAHI Ambulatory Care Centers manual of 2019 and the Ministry of Health dental audit guideline of 2024. Matching a form to a number is our reading, so confirm with CBAHI which manual your survey uses.', 'لدى سباهي دليل مستقل بعنوان المعايير الوطنية لمراكز الأسنان يُقدَّم عند الطلب. المواضيع أدناه من مخططات دورات منشورة عن هذا الدليل، أما الأرقام فمن دليل سباهي لمراكز الرعاية المتنقلة 2019 ودليل تدقيق وزارة الصحة لعيادات الأسنان 2024. مطابقة النموذج مع الرقم اجتهاد منا، فتأكدوا من سباهي أي دليل سيُستخدم في زيارتكم.')}</p>` +
+    COVER.map(([g, xs]) => `<div class="card"><h2>${L(g)}</h2><table class="tb st" style="margin-top:6px"><tbody>${xs.map(([t0, ids, nt]) => `<tr><td style="width:30%"><b>${L(t0)}</b></td><td style="width:34%">${ids[0] === '*' ? `<span class="tag ok">${T('Whole system', 'النظام كله')}</span>` : ids.length ? ids.map(i => `<a href="#form-${i}">${L(F(i).l)}</a> <bdi class="mu sm">${STD[i].filter(Boolean).join(' · ')}</bdi>`).join('<br>') : `<span class="tag">${T('Not in this system', 'خارج هذا النظام')}</span>`}</td><td class="mu">${L(nt)}</td></tr>`).join('')}</tbody></table></div>`).join('') +
     `<div class="card"><h2>${T('Sources', 'المصادر')}</h2>${Object.values(SRC).map(x => `<p style="margin-top:6px"><a href="${esc(x[1])}">${x[0]}</a></p>`).join('')}<p style="margin-top:6px"><a href="https://ibsacademy.org/course-764-cbahi-national-standards-dental-centers-diploma.html">${T('Course outline of the CBAHI dental centre standards', 'مخطط دورة معايير سباهي لمراكز الأسنان')}</a></p></div>`;
 }
 
@@ -769,14 +820,14 @@ const nid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).sli
 function vSetup() {
   const v = $('#view'), WD = [0, 1, 2, 3, 4, 5, 6], wd = i => dt('2026-11-' + pad(1 + i)).toLocaleDateString(loc(), { weekday: 'long' }), room = F('room'), rs = S().room || {};
   if (Store.mode === 'db' && !Store.setSeen) { v.innerHTML = `<h1>${T('Setup', 'الإعدادات')}</h1><p>${T('Loading…', 'جارٍ التحميل…')}</p>`; setTimeout(() => route.v === 'setup' && vSetup(), 800); return; }
-  const lim = [['climate', 'c1', 'temp'], ['climate', 'c1', 'hum'], ['climate', 'st', 'temp'], ['climate', 'st', 'hum'], ['cssdenv', 'x', 'temp'], ['cssdenv', 'x', 'hum'], ['cssdenv', 'x', 'press'], ['fridge', 'x', 'temp'], ['load', 'x', 'temp'], ['load', 'x', 'press'], ['load', 'x', 'mins'], ['gas', 'x', 'bar'], ['hand', 'x', 'pct']];
+  const lim = [['climate', 'c1', 'temp'], ['climate', 'c1', 'hum'], ['climate', 'st', 'temp'], ['climate', 'st', 'hum'], ...F('cssdenv').slots.flatMap(sl => sl.f.filter(i => i.k === 'n').map(i => ['cssdenv', 'x', i.id, sl])), ['wtemp', 'x', 'temp'], ['fridge', 'x', 'temp'], ['load', 'x', 'temp'], ['load', 'x', 'press'], ['load', 'x', 'mins'], ['gas', 'x', 'bar'], ['hand', 'x', 'pct']];
   const limName = (f, u) => f === 'climate' ? (u === 'c1' ? T('Clinics', 'العيادات') : T('Storage rooms', 'غرف التخزين')) : L(F(f).l);
   v.innerHTML = `<h1>${T('Setup', 'الإعدادات')}</h1>${Store.canSet === false ? `<p class="mu">${T('Only an editor can change these.', 'يمكن للمحررين فقط التعديل.')}</p>` : ''}
   <div class="card"><details open><summary>${T('Clinics and working days', 'العيادات وأيام العمل')}</summary><div class="fl"><label>${T('Number of clinics', 'عدد العيادات')}<input id="s-n" inputmode="numeric" value="${S().clinics || 26}"></label><label>${T('Count reports from', 'بدء احتساب التقارير')}<input id="s-start" type="date" value="${esc(S().start || '')}"></label></div><p style="margin:12px 0 6px"><b>${T('Weekly closed days', 'أيام الإغلاق الأسبوعية')}</b></p><div class="seg">${WD.map(i => `<button data-wd="${i}" aria-pressed="${closedDays().includes(i)}">${wd(i)}</button>`).join('')}</div><button class="btn p" id="s1" style="margin-top:14px">${T('Save', 'حفظ')}</button></details></div>
   <div class="card"><details><summary>${T('Staff names', 'أسماء الموظفين')} (${(S().staff || []).length})</summary><p class="mu">${T('One per line: name, then a comma and the staff ID if there is one.', 'اسم في كل سطر، ثم فاصلة والرقم الوظيفي إن وجد.')}</p><textarea id="s-staff" rows="12" aria-label="${T('Staff names', 'أسماء الموظفين')}">${esc((S().staff || []).map(x => x.name + (x.no ? ', ' + x.no : '')).join('\n'))}</textarea><button class="btn p" id="s2" style="margin-top:10px">${T('Save', 'حفظ')}</button></details></div>
   <div class="card"><details><summary>${T('Places and equipment', 'الأماكن والأجهزة')}</summary><p class="mu">${T('Name each one the way staff know it. One line for each.', 'سمِّ كل واحد كما يعرفه الموظفون. سطر لكل واحد.')}</p><div id="s-u" class="fl" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))">${Object.entries(UNIT_LISTS).map(([k, x]) => `<fieldset data-k="${k}" style="border:1px solid var(--line);border-radius:8px;margin:0"><legend><b>${L(x[0])}</b></legend><ul class="ed">${listOf(k).map(uRow).join('')}</ul><button class="btn addu" type="button">${T('Add', 'إضافة')}</button></fieldset>`).join('')}</div><button class="btn p" id="s3" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
   <div class="card"><details><summary>${T('Room readiness items', 'بنود جاهزية العيادة')}</summary><div style="columns:260px">${room.f.map(i => `<label style="font-weight:400;min-height:36px;display:flex;gap:10px;align-items:center;break-inside:avoid"><input type="checkbox" data-h="${i.id}" style="width:22px;min-height:22px;flex:none;margin:0"${(rs.hide || []).includes(i.id) ? '' : ' checked'}>${L(i.l)}</label>`).join('')}</div><p style="margin-top:12px"><b>${T('Your own extra items', 'بنود إضافية')}</b></p><ul class="ed" id="s-x">${(rs.extra || []).map(uRow).join('')}</ul><button class="btn" id="addx">${T('Add item', 'إضافة بند')}</button> <button class="btn p" id="s4">${T('Save', 'حفظ')}</button></details></div>
-  <div class="card"><details><summary>${T('Limits for readings', 'حدود القراءات')}</summary><p class="mu">${T('A reading outside its limits asks for an action. Leave blank for no limit.', 'القراءة خارج الحدود تتطلب إجراءً. اترك الخانة فارغة لعدم التحديد.')}</p>${lim.map(([f, u, i], n0) => { const it = F(f).f.find(q => q.id === i), [a, b] = limit(F(f), { id: u }, it); return `<div class="it" data-lim="${f}${u === 'st' ? '-store' : ''}.${i}"><span><b>${limName(f, u)}</b><br>${L(it.l)}${it.u ? ` (${it.u})` : ''}</span><span class="row"><input aria-label="${T('Lowest', 'الأدنى')}" placeholder="${T('Lowest', 'الأدنى')}" style="width:92px" class="lo" id="lo${n0}" value="${a ?? ''}"><input aria-label="${T('Highest', 'الأعلى')}" placeholder="${T('Highest', 'الأعلى')}" style="width:92px" class="hi" id="hi${n0}" value="${b ?? ''}"></span></div>`; }).join('')}<button class="btn p" id="s5" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
+  <div class="card"><details><summary>${T('Limits for readings', 'حدود القراءات')}</summary><p class="mu">${T('A reading outside its limits asks for an action. Leave blank for no limit.', 'القراءة خارج الحدود تتطلب إجراءً. اترك الخانة فارغة لعدم التحديد.')}</p>${lim.map(([f, u, i, sl], n0) => { const it = (sl?.f || F(f).f).find(q => q.id === i), [a, b] = limit(F(f), { id: u }, it); return `<div class="it" data-lim="${f}${u === 'st' ? '-store' : ''}.${it.lim || i}"><span><b>${limName(f, u)}${sl ? ' · ' + L(sl.l) : ''}</b><br>${L(it.l)}${it.u ? ` (${it.u})` : ''}</span><span class="row"><input aria-label="${T('Lowest', 'الأدنى')}" placeholder="${T('Lowest', 'الأدنى')}" style="width:92px" class="lo" id="lo${n0}" value="${a ?? ''}"><input aria-label="${T('Highest', 'الأعلى')}" placeholder="${T('Highest', 'الأعلى')}" style="width:92px" class="hi" id="hi${n0}" value="${b ?? ''}"></span></div>`; }).join('')}<button class="btn p" id="s5" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
   <div class="card"><details><summary>${T('Forms in use', 'النماذج المستخدمة')}</summary><div style="columns:260px">${FORMS.map(f => `<label style="font-weight:400;min-height:36px;display:flex;gap:10px;align-items:center;break-inside:avoid"><input type="checkbox" data-f="${f.id}" style="width:22px;min-height:22px;flex:none;margin:0"${isOn(f) ? ' checked' : ''}>${L(f.l)}</label>`).join('')}</div><button class="btn p" id="s6" style="margin-top:12px">${T('Save', 'حفظ')}</button></details></div>
   <div class="card"><details><summary>${T('Backup', 'نسخة احتياطية')}</summary><p class="mu">${T('A copy of every record, issue and setting in one file.', 'نسخة من كل السجلات والملاحظات والإعدادات في ملف واحد.')}</p><button class="btn" id="s7" style="margin-top:10px">${T('Save backup file', 'حفظ ملف النسخة')}</button></details></div>`;
   const bye = root => { root.onclick = e => { if (e.target.closest('.rm')) { const li = e.target.closest('li'); li.remove(); } }; };
